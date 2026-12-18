@@ -79,4 +79,4 @@ A modern, minimalist daily planner web application designed for MBTI "J" types w
 - User-generated text (tasks, comments, nicknames, goals) is HTML-escaped before rendering.
 - Profile photos are resized to 256px before being stored inline in the user document.
 - Removed the duplicate `renderApp` listener (every state change rendered each component twice) and the leaking document click listeners in the header.
-- Korean public holidays extended through 2027 (verify against the official calendar).
+- Korean public holidays extended through 2027, including 노동절·제헌절 (public holidays since 2026-05-11, 대통령령 제36290호). Cross-checked against 2027 holiday calendars on 2026-12-18.
