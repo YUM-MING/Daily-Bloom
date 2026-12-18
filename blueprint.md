@@ -65,6 +65,18 @@ A modern, minimalist daily planner web application designed for MBTI "J" types w
     - **Delayed Script Loading**: AdSense script now loads dynamically only after the main app content or enhanced login content is visible. This prevents ads from appearing on the "Loading..." screen.
     - **Enhanced Login Content**: Added a detailed "About Daily Bloom" section to the login page with feature descriptions in English and Korean to satisfy "publisher content" requirements.
     - **Empty State Improvements**: Added descriptive and encouraging text to empty task and goal lists to maintain content value.
-- [ ] **Feature Fixes**:
-    - **Help Button**: Add the missing "Heart" button in the header to re-open the Help modal as described in the guide.
-    - **English Naturalization**: Review and polish English text to sound more native ("Think like a foreigner").
+- [x] **Feature Fixes**:
+    - **Help Button**: The ♥ button in the daily panel re-opens the Help modal.
+    - **UI Strings**: All in-app labels/alerts come from the `TRANSLATIONS` table (no hardcoded Korean/English left in components).
+
+## Maintenance Pass (2026-12-18)
+- Repo hygiene: `node_modules`, `.firebase`, `.idx` untracked; removed `temp_sdk_config.json` and the unused `login.js` / `AppLogin` component.
+- Firestore rules: recipients can now delete notifications (the ✕ button used to fail silently); comment/goal creates must carry the caller's uid.
+- Dates use local time (`toDateStr`) instead of `toISOString()`, which selected "yesterday" before 09:00 KST.
+- Shadow DOM click-outside checks use `composedPath()` (search box, notification dropdown, year/month picker no longer close on inside clicks).
+- iOS Safari: guarded `window.Notification` access (My Page used to throw).
+- System notifications fire only for newly added documents (no re-notify on mark-read/delete) and fall back to the service worker on Android.
+- User-generated text (tasks, comments, nicknames, goals) is HTML-escaped before rendering.
+- Profile photos are resized to 256px before being stored inline in the user document.
+- Removed the duplicate `renderApp` listener (every state change rendered each component twice) and the leaking document click listeners in the header.
+- Korean public holidays extended through 2027 (verify against the official calendar).

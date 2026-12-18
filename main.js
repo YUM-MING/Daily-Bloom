@@ -80,6 +80,37 @@ const TRANSLATIONS = {
     loginFeature2: "Share tasks with friends (@tag)",
     loginFeature3: "Monthly goal tracking",
     loginFeature4: "Real-time social motivation (Bloom)",
+    // UI Labels
+    edit: "Edit",
+    delete: "Delete",
+    reply: "Reply",
+    save: "Save",
+    cancel: "Cancel",
+    removeBloom: "Remove",
+    backHome: "Back Home",
+    tasksTitle: "Tasks",
+    friendsBloom: "{name}'s Bloom",
+    friendsTasks: "{name}'s Tasks",
+    friendsGoals: "{name}'s Goals",
+    noNotifications: "No notifications yet.",
+    noBlooms: "No blooms yet. Add a friend!",
+    noTasksHint: "Add a new task and fill your day.",
+    noGoalsHint: "Add a goal to plan your month!",
+    helpTooltip: "How to use",
+    replyPlaceholder: "Write a reply...",
+    replyingTo: "Replying to {name}...",
+    replyingToComment: "Replying to this comment...",
+    notiTypeBloom: "🌸 Bloom",
+    notiTypeTag: "📌 Tag",
+    notiTypeComment: "💬 Comment",
+    notiDate: "Date: {date}",
+    notiEnabledBody: "Notifications enabled! 🌸",
+    alertConfirmDeleteNoti: "Delete this notification?",
+    alertBloomBack: "Bloom back with this email: {email}",
+    alertNoAddOnFriend: "You can't add tasks to a friend's calendar directly. Tag them from your own calendar instead!",
+    alertProfileError: "Could not load your profile: ",
+    alertLoginError: "Login failed: ",
+    alertPhotoError: "Could not upload the photo. Please try another image.",
   },
   ko: {
     appTitle: "Daily Bloom",
@@ -156,6 +187,37 @@ const TRANSLATIONS = {
     loginFeature2: "친구와 일정 공유 (@태그)",
     loginFeature3: "이달의 목표 관리",
     loginFeature4: "실시간 소셜 인터랙션 (블룸 응원)",
+    // UI Labels
+    edit: "수정",
+    delete: "삭제",
+    reply: "답글",
+    save: "저장",
+    cancel: "취소",
+    removeBloom: "블룸 끊기",
+    backHome: "내 달력으로",
+    tasksTitle: "일정",
+    friendsBloom: "{name}님의 블룸",
+    friendsTasks: "{name}님의 일정",
+    friendsGoals: "{name}님의 목표",
+    noNotifications: "아직 알림이 없습니다.",
+    noBlooms: "아직 블룸이 없어요. 친구를 추가해보세요!",
+    noTasksHint: "새로운 일정을 추가하고 하루를 채워보세요.",
+    noGoalsHint: "목표를 추가하여 한 달을 계획해보세요!",
+    helpTooltip: "사용법 보기",
+    replyPlaceholder: "답글을 남겨보세요...",
+    replyingTo: "{name}님에게 답글 작성 중...",
+    replyingToComment: "이 댓글에 답글 작성 중...",
+    notiTypeBloom: "🌸 블룸",
+    notiTypeTag: "📌 태그",
+    notiTypeComment: "💬 댓글",
+    notiDate: "날짜: {date}",
+    notiEnabledBody: "알림이 설정되었습니다! 🌸",
+    alertConfirmDeleteNoti: "이 알림을 삭제할까요?",
+    alertBloomBack: "이 이메일로 맞블룸해보세요: {email}",
+    alertNoAddOnFriend: "친구의 달력에는 직접 일정을 추가할 수 없어요. 내 달력에서 @태그로 공유해보세요!",
+    alertProfileError: "프로필을 불러오지 못했습니다: ",
+    alertLoginError: "로그인에 실패했습니다: ",
+    alertPhotoError: "사진을 업로드하지 못했습니다. 다른 이미지를 사용해주세요.",
   }
 };
 
@@ -164,6 +226,7 @@ const TRANSLATIONS = {
  */
 const HOLIDAYS = {
   "2025-01-01": "신정",
+  "2025-01-27": "임시공휴일",
   "2025-01-28": "설날",
   "2025-01-29": "설날",
   "2025-01-30": "설날",
@@ -171,6 +234,7 @@ const HOLIDAYS = {
   "2025-03-03": "대체공휴일",
   "2025-05-05": "어린이날/부처님오신날",
   "2025-05-06": "대체공휴일",
+  "2025-06-03": "대통령선거",
   "2025-06-06": "현충일",
   "2025-08-15": "광복절",
   "2025-10-03": "개천절",
@@ -190,6 +254,7 @@ const HOLIDAYS = {
   "2026-05-05": "어린이날",
   "2026-05-24": "부처님오신날",
   "2026-05-25": "대체공휴일",
+  "2026-06-03": "지방선거",
   "2026-06-06": "현충일",
   "2026-08-15": "광복절",
   "2026-08-17": "대체공휴일",
@@ -199,8 +264,45 @@ const HOLIDAYS = {
   "2026-10-03": "개천절",
   "2026-10-05": "대체공휴일",
   "2026-10-09": "한글날",
-  "2026-12-25": "성탄절"
+  "2026-12-25": "성탄절",
+
+  "2027-01-01": "신정",
+  "2027-02-06": "설날",
+  "2027-02-07": "설날",
+  "2027-02-08": "설날",
+  "2027-02-09": "대체공휴일",
+  "2027-03-01": "삼일절",
+  "2027-05-05": "어린이날",
+  "2027-05-13": "부처님오신날",
+  "2027-06-06": "현충일",
+  "2027-08-15": "광복절",
+  "2027-08-16": "대체공휴일",
+  "2027-09-14": "추석",
+  "2027-09-15": "추석",
+  "2027-09-16": "추석",
+  "2027-10-03": "개천절",
+  "2027-10-04": "대체공휴일",
+  "2027-10-09": "한글날",
+  "2027-10-11": "대체공휴일",
+  "2027-12-25": "성탄절",
+  "2027-12-27": "대체공휴일"
 };
+
+/**
+ * Helpers
+ */
+const pad2 = (n) => String(n).padStart(2, '0');
+// Local-time "YYYY-MM-DD". (toISOString() is UTC, so it returned "yesterday" before 09:00 KST)
+const toDateStr = (date) => `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+const parseDateStr = (str) => { const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
+// User-generated text goes through innerHTML everywhere, so escape it
+const escapeHtml = (value) => String(value ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+// iOS Safari (non-PWA) has no window.Notification at all
+const notificationsSupported = () => 'Notification' in window;
+const format = (template, params = {}) =>
+  Object.keys(params).reduce((str, key) => str.split(`{${key}}`).join(params[key]), template);
 
 /**
  * Store - Now using Firestore
@@ -337,10 +439,7 @@ class Store extends EventTarget {
                       await this.handleInvite(inviteUid);
                   }
                   
-                  // Request Notification Permission (if supported)
-                  if ('Notification' in window) {
-                      this.requestNotificationPermission();
-                  }
+                  // Notification permission is requested from the My Page button (browsers require a user gesture)
 
                   // Auto-show Help Modal once
                   if (!localStorage.getItem('helpShown')) {
@@ -357,7 +456,7 @@ class Store extends EventTarget {
                   console.error("Error fetching/creating user profile:", e);
                   const loader = getLoadingScreen();
                   if(loader) loader.classList.add('hidden');
-                  alert("Error loading profile: " + e.message);
+                  alert(this.t.alertProfileError + e.message);
               }
           } else {
               console.log("No user signed in.");
@@ -387,7 +486,8 @@ class Store extends EventTarget {
                   newBtn.addEventListener('click', () => {
                       signInWithPopup(auth, provider).catch((error) => {
                           console.error("Login Error:", error);
-                          alert("Login failed: " + error.message);
+                          if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') return;
+                          alert(this.t.alertLoginError + error.message);
                       });
                   });
               }
@@ -444,33 +544,43 @@ class Store extends EventTarget {
   }
 
   visitFriend(friendData) {
-      const today = new Date().toISOString().split('T')[0];
-      this.setState({ viewingUser: friendData, selectedDate: today });
-      this.loadTasks(); 
+      const today = new Date();
+      this.setState({ viewingUser: friendData, selectedDate: toDateStr(today), currentDate: today });
+      this.loadTasks();
       this.loadGoals();
-      alert(this.t.visiting.replace('{name}', friendData.nickname));
   }
 
   goHome() {
       const today = new Date();
-      const todayStr = today.toISOString().split('T')[0];
-      this.setState({ viewingUser: null, selectedDate: todayStr, currentDate: today });
-      this.loadTasks(); 
+      this.setState({ viewingUser: null, selectedDate: toDateStr(today), currentDate: today });
+      this.loadTasks();
       this.loadGoals();
   }
 
   // --- Firestore Actions ---
 
-  async requestNotificationPermission() {
+  // Translate a stored notification into the current language (falls back to the stored message)
+  formatNotification(n) {
+      if (n.messageKey && this.t[n.messageKey]) return format(this.t[n.messageKey], n.messageParams || {});
+      return n.message || '';
+  }
+
+  showSystemNotification(body, date = null) {
+      if (!notificationsSupported() || Notification.permission !== 'granted') return;
       try {
-          const permission = await Notification.requestPermission();
-          if (permission === 'granted') {
-              console.log('Notification permission granted.');
-          } else {
-              console.log('Unable to get permission to notify.');
-          }
+          const noti = new Notification('Daily Bloom', { body, icon: '/assets/logo.svg' });
+          noti.onclick = () => {
+              window.focus();
+              if (date) this.selectDate(date);
+              noti.close();
+          };
       } catch (e) {
-          console.error('Error requesting notification permission:', e);
+          // Android Chrome only allows notifications through the service worker
+          if (navigator.serviceWorker) {
+              navigator.serviceWorker.ready
+                  .then(reg => reg.showNotification('Daily Bloom', { body, icon: '/assets/logo.svg', data: '/' }))
+                  .catch(() => {});
+          }
       }
   }
 
@@ -540,7 +650,8 @@ class Store extends EventTarget {
           });
 
           // 3. Send Notifications
-          await this.sendNotification(targetUid, 'bloom', `${this.state.user.nickname}님이 초대 링크를 통해 서로 블룸을 맺었습니다! 🌸`, null, null, 'notiMutualAccepted', { name: this.state.user.nickname });
+          const params = { name: this.state.user.nickname };
+          await this.sendNotification(targetUid, 'bloom', format(this.t.notiMutualAccepted, params), null, null, 'notiMutualAccepted', params);
           
           // Refresh my data
           const userRef = doc(db, "users", this.state.user.uid);
@@ -651,51 +762,46 @@ class Store extends EventTarget {
 
   async loadNotifications() {
       if(!this.state.user) return;
+      if (this.unsubNotifications) {
+          this.unsubNotifications();
+          this.unsubNotifications = null;
+      }
       // Fetch ALL notifications for the user (read or unread)
       const q = query(collection(db, "notifications"), where("toUserId", "==", this.state.user.uid));
-      
+
       let isFirstLoad = true;
 
-      onSnapshot(q, (snapshot) => {
+      this.unsubNotifications = onSnapshot(q, (snapshot) => {
           const now = new Date();
           const limitDate = new Date(now.getTime() - (7 * 24 * 60 * 60 * 1000)); // 7 days retention
-          
-          let notifications = [];
+
+          const notifications = [];
           snapshot.forEach(doc => {
               const data = doc.data();
-              const createdAt = data.createdAt ? new Date(data.createdAt) : new Date(); 
-              
+              const createdAt = data.createdAt ? new Date(data.createdAt) : new Date();
+
               if (createdAt > limitDate) {
                   notifications.push({ id: doc.id, ...data });
               }
           });
-          
+
           notifications.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-          
-          // Trigger system notification ONLY for new UNREAD items (skip initial load)
+
+          // System notification ONLY for documents newly added after the initial load
+          // (marking as read / deleting also fires a snapshot, which used to re-notify)
           if (!isFirstLoad) {
-              // Simple check: if top item is unread and newer than what we had? 
-              // Actually, just checking if we have more unread items than before is complex with read status updates.
-              // Let's just notify if the newest item is UNREAD and likely new (created just now).
-              const newest = notifications[0];
-              if (newest && !newest.read) {
-                  // Check if this specific ID was already known? simplified for now.
-                  if (Notification.permission === 'granted') { 
-                      const noti = new Notification('Daily Bloom', {
-                          body: newest.message,
-                          icon: '/assets/logo.svg'
-                      });
-                      noti.onclick = () => {
-                          window.focus();
-                          if (newest.date) this.selectDate(newest.date);
-                          noti.close();
-                      };
-                  }
-              }
+              snapshot.docChanges()
+                  .filter(change => change.type === 'added' && !change.doc.data().read)
+                  .forEach(change => {
+                      const data = change.doc.data();
+                      this.showSystemNotification(this.formatNotification(data), data.date);
+                  });
           }
           isFirstLoad = false;
-          
+
           this.setState({ notifications });
+      }, (error) => {
+          console.error("Error loading notifications:", error);
       });
   }
 
@@ -781,7 +887,7 @@ class Store extends EventTarget {
   }
 
   async addBloom(email) {
-      const q = query(collection(db, "users"), where("email", "==", email));
+      const q = query(collection(db, "users"), where("email", "==", email.trim().toLowerCase()));
       const querySnapshot = await getDocs(q);
       
       if (querySnapshot.empty) {
@@ -806,7 +912,8 @@ class Store extends EventTarget {
           blooms: arrayUnion(friendUid)
       });
       
-      await this.sendNotification(friendUid, 'bloom', `${this.state.user.nickname}님이 회원님을 블룸(Bloom)했습니다! 맞블룸하여 친구가 되어보세요. 🌸`, null, null, 'notiBloomAdded', { name: this.state.user.nickname });
+      const params = { name: this.state.user.nickname };
+      await this.sendNotification(friendUid, 'bloom', format(this.t.notiBloomAdded, params), null, null, 'notiBloomAdded', params);
 
       const userRef = doc(db, "users", this.state.user.uid);
       const userSnap = await getDoc(userRef);
@@ -832,7 +939,7 @@ class Store extends EventTarget {
 
   async addTask(dateStr, text, isPrivate = false) {
     if(this.state.viewingUser) {
-        alert("You cannot add tasks to a friend's calendar directly. Tag them from your calendar instead!");
+        alert(this.t.alertNoAddOnFriend);
         return;
     }
     if(!this.state.user) return;
@@ -880,8 +987,8 @@ class Store extends EventTarget {
     // 3. Prepare Common Data
     const groupId = 'group-' + Date.now();
     const sharedId = friendsToTag.length > 0 ? 'share-' + Date.now() : null;
-    const baseDate = new Date(dateStr);
-    const order = Date.now(); 
+    const baseDate = parseDateStr(dateStr);
+    const order = Date.now();  
 
     const tasksToAdd = [];
     
@@ -897,7 +1004,7 @@ class Store extends EventTarget {
         for (let d = 0; d < duration; d++) {
             const currentDate = new Date(weekStartDate);
             currentDate.setDate(currentDate.getDate() + d);
-            const dStr = currentDate.toISOString().split('T')[0];
+            const dStr = toDateStr(currentDate);
             
             // Should each week be a new group? Or one big group?
             // Usually #w creates separate recurring instances. 
@@ -983,7 +1090,8 @@ class Store extends EventTarget {
                 
                 // Notification (only on first day of the sequence to avoid spam)
                 if (taskData.date === dateStr) {
-                    await this.sendNotification(friend.uid, 'tag', `${this.state.user.nickname}님이 일정에 태그했습니다: ${taskData.text}`, null, dateStr, 'notiTag', { name: this.state.user.nickname, text: taskData.text });
+                    const params = { name: this.state.user.nickname, text: taskData.text };
+                    await this.sendNotification(friend.uid, 'tag', format(this.t.notiTag, params), null, dateStr, 'notiTag', params);
                 }
             }
         } catch (e) {
@@ -1093,12 +1201,19 @@ class Store extends EventTarget {
           // Extract core text from the input (remove existing ' (with ...)')
           const coreText = newText.replace(/\s*\(with\s+.*\)$/, '').trim();
 
-          querySnapshot.forEach(async (d) => {
+          const writes = querySnapshot.docs.map((d) => {
               const docData = d.data();
               const ownerUid = docData.userId;
-              
+
               const localUpdates = { ...updates };
-              
+
+              // Privacy is personal: only the editor's own copy changes visibility.
+              // (Making a friend's copy 'private' also locked them out of the shared sync.)
+              if (ownerUid !== this.state.user.uid) {
+                  delete localUpdates.isPrivate;
+                  delete localUpdates.visibility;
+              }
+
               // Reconstruct text with correct suffix for THIS owner
               if (updates.text) {
                   const othersNames = participantUids
@@ -1113,8 +1228,10 @@ class Store extends EventTarget {
                   }
               }
 
-              await updateDoc(doc(db, "tasks", d.id), localUpdates);
+              if (Object.keys(localUpdates).length === 0) return Promise.resolve();
+              return updateDoc(doc(db, "tasks", d.id), localUpdates);
           });
+          await Promise.all(writes).catch(e => console.error("Shared task sync failed:", e));
           return; // Done
       }
 
@@ -1129,9 +1246,8 @@ class Store extends EventTarget {
       if (taskData.groupId) {
           const q = query(collection(db, "tasks"), where("groupId", "==", taskData.groupId));
           const querySnapshot = await getDocs(q);
-          querySnapshot.forEach(async (d) => {
-              await updateDoc(doc(db, "tasks", d.id), updates);
-          });
+          await Promise.all(querySnapshot.docs.map(d => updateDoc(doc(db, "tasks", d.id), updates)))
+              .catch(e => console.error("Multi-day task sync failed:", e));
       } else {
           await updateDoc(taskRef, updates);
       }
@@ -1162,9 +1278,8 @@ class Store extends EventTarget {
       if (task.sharedId) {
           const q = query(collection(db, "tasks"), where("sharedId", "==", task.sharedId));
           const querySnapshot = await getDocs(q);
-          querySnapshot.forEach(async (d) => {
-              await deleteDoc(doc(db, "tasks", d.id));
-          });
+          await Promise.all(querySnapshot.docs.map(d => deleteDoc(doc(db, "tasks", d.id))))
+              .catch(e => console.error("Shared task delete failed:", e));
           return;
       }
 
@@ -1172,9 +1287,8 @@ class Store extends EventTarget {
       if (task.groupId) {
           const q = query(collection(db, "tasks"), where("groupId", "==", task.groupId));
           const querySnapshot = await getDocs(q);
-          querySnapshot.forEach(async (d) => {
-              await deleteDoc(doc(db, "tasks", d.id));
-          });
+          await Promise.all(querySnapshot.docs.map(d => deleteDoc(doc(db, "tasks", d.id))))
+              .catch(e => console.error("Multi-day task delete failed:", e));
       } else {
           await deleteDoc(doc(db, "tasks", taskId));
       }
@@ -1323,12 +1437,9 @@ class Store extends EventTarget {
       const notifyPromises = [];
       participants.forEach(uid => {
           if (uid !== this.state.user.uid) {
-              const msg = parentId 
-                ? `${this.state.user.nickname}님이 대화에 답장을 남겼습니다: ${text}`
-                : `${this.state.user.nickname}님이 회원님의 달력(${dateStr})에 블룸을 남겼습니다!`;
-              
               const key = parentId ? 'notiReply' : 'notiComment';
               const params = { name: this.state.user.nickname, text: text, date: dateStr };
+              const msg = format(this.t[key], params);
 
               notifyPromises.push(this.sendNotification(uid, 'comment', msg, null, dateStr, key, params));
           }
@@ -1458,315 +1569,6 @@ class HelpModal extends BaseComponent {
 }
 customElements.define('help-modal', HelpModal);
 
-class AppLogin extends BaseComponent {
-    render() {
-        const t = store.t || TRANSLATIONS.ko;
-        const langBtnText = store.state.lang === 'en' ? '한국어' : 'English';
-        const isKo = store.state.lang !== 'en';
-        
-        this.shadowRoot.innerHTML = `
-            <style>
-                @import url('/style.css'); 
-                :host { 
-                    display: block; 
-                    background: var(--bg-color); 
-                    width: 100%;
-                    overflow-x: hidden;
-                }
-                
-                /* Utils */
-                .text-highlight { color: var(--primary-color); font-weight: bold; }
-                .font-j { font-family: 'Quicksand', sans-serif; font-weight: 700; color: var(--primary-color); }
-                
-                /* Icon Styling */
-                .feature-icon {
-                    width: 40px;
-                    height: 40px;
-                    color: var(--primary-color);
-                    margin-bottom: -8px;
-                    margin-right: 12px;
-                    vertical-align: middle;
-                }
-
-                /* Container for the whole page content */
-                .landing-page-wrapper {
-                    display: flex;
-                    flex-direction: column;
-                    width: 100%;
-                }
-
-                .section { 
-                    display: block; 
-                    padding: 100px 20px; 
-                    width: 100%;
-                    margin: 0 auto; 
-                    text-align: center; 
-                    box-sizing: border-box;
-                }
-                .section:nth-child(even) { background: var(--surface-color); }
-                
-                /* Hero Section */
-                .hero { 
-                    min-height: 95vh; 
-                    display: flex; 
-                    flex-direction: column; 
-                    align-items: center; 
-                    justify-content: center;
-                    padding: 60px 20px;
-                    position: relative;
-                }
-                h1 { font-family: 'Dancing Script', cursive; font-size: 5rem; color: var(--primary-color); margin-bottom: 20px; line-height: 1.1; }
-                p.tagline { font-family: 'Gowun Dodum', sans-serif; color: var(--text-color); margin-bottom: 40px; font-size: 1.5rem; opacity: 0.9; max-width: 600px; }
-                
-                /* Custom Scroll Arrow */
-                .scroll-indicator {
-                    position: absolute;
-                    bottom: 40px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    gap: 10px;
-                    color: var(--primary-color);
-                    opacity: 0.7;
-                    cursor: pointer;
-                    transition: all 0.3s;
-                }
-                .scroll-indicator:hover { opacity: 1; transform: translateY(5px); }
-                .scroll-arrow {
-                    animation: bounce-arrow 2s infinite;
-                }
-                @keyframes bounce-arrow {
-                    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-                    40% {transform: translateY(-10px);}
-                    60% {transform: translateY(-5px);}
-                }
-
-                /* Feature Grid */
-                .feature-container { width: 100%; max-width: 1000px; margin: 0 auto; }
-                
-                /* Vertical Stack for Calendar (Full Width Image) */
-                .feature-stack {
-                    margin-bottom: 120px;
-                    text-align: center;
-                }
-                .feature-stack .feature-img-wrapper {
-                    max-width: 100%;
-                    margin-bottom: 40px;
-                }
-                .feature-stack h3 { font-size: 2.2rem; color: var(--text-color); margin-bottom: 20px; font-family: 'Quicksand', sans-serif; display: flex; align-items: center; justify-content: center; }
-                .feature-stack p { font-size: 1.25rem; line-height: 1.8; opacity: 0.9; margin-bottom: 20px; }
-                
-                .feature-bullets {
-                    display: inline-block;
-                    text-align: left;
-                    margin-top: 15px;
-                    font-size: 1.1rem;
-                    opacity: 0.8;
-                    line-height: 2;
-                    padding-left: 25px;
-                    border-left: 3px solid var(--primary-color);
-                }
-
-                /* Side by Side for others */
-                .feature-row { 
-                    display: flex; 
-                    align-items: center; 
-                    gap: 80px; 
-                    margin-bottom: 120px; 
-                    text-align: left;
-                }
-                .feature-row:last-child { margin-bottom: 0; }
-                .feature-row.reverse { flex-direction: row-reverse; }
-                
-                .feature-text { flex: 1; min-width: 300px; }
-                .feature-text h3 { font-size: 2.2rem; color: var(--text-color); margin-bottom: 20px; font-family: 'Quicksand', sans-serif; display: flex; align-items: center; }
-                .feature-text p { font-size: 1.2rem; line-height: 1.8; opacity: 0.8; margin-bottom: 20px; }
-                
-                .feature-img-wrapper {
-                    flex: 1.2;
-                    border-radius: 20px;
-                    overflow: hidden;
-                    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-                    border: 1px solid var(--border-color);
-                    background: white;
-                    transition: transform 0.3s;
-                    min-width: 300px;
-                    max-height: 550px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                }
-                .feature-img-wrapper:hover { transform: translateY(-5px); }
-                .feature-img-wrapper img { 
-                    max-width: 100%; 
-                    max-height: 100%; 
-                    width: auto;
-                    height: auto;
-                    display: block; 
-                    object-fit: contain; 
-                }
-                
-                @media (max-width: 900px) {
-                    .feature-row, .feature-row.reverse { flex-direction: column; text-align: center; gap: 40px; margin-bottom: 80px; }
-                    .feature-text { min-width: auto; }
-                    .feature-text h3 { justify-content: center; }
-                    .feature-img-wrapper { min-width: auto; width: 100%; }
-                    h1 { font-size: 3.5rem; }
-                    .hero { min-height: auto; padding: 120px 20px; }
-                    .feature-bullets { border-left: none; border-top: 2px solid var(--primary-color); padding-left: 0; padding-top: 15px; text-align: center; }
-                }
-
-                /* Login Button Area */
-                .login-area { margin-top: 20px; margin-bottom: 20px; }
-                .btn-large { 
-                    font-family: 'Gowun Dodum', sans-serif; font-size: 1.3rem; 
-                    padding: 16px 48px; border-radius: 50px; 
-                    background: var(--primary-color); color: #fff; 
-                    box-shadow: 0 4px 15px rgba(255, 193, 204, 0.4);
-                    transition: transform 0.2s;
-                }
-                .btn-large:hover { transform: translateY(-2px); background: var(--primary-hover); }
-
-                /* Footer */
-                footer { padding: 60px 20px; text-align: center; border-top: 1px solid var(--border-color); font-size: 0.9rem; opacity: 0.7; background: var(--surface-color); width: 100%; }
-                footer a { color: var(--text-color); text-decoration: none; margin: 0 10px; font-weight: bold; }
-                
-                .lang-toggle { position: absolute; top: 20px; right: 20px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 16px; cursor: pointer; z-index: 10; }
-            </style>
-            
-            <button class="lang-toggle" id="lang-btn">${langBtnText}</button>
-
-            <div class="landing-page-wrapper">
-                <!-- 1. Hero Section -->
-                <div class="hero">
-                     <img src="/assets/logo.svg" alt="Daily Bloom Logo" style="width:120px; margin-bottom:20px; animation: pulse 3s infinite;">
-                     <h1>Daily Bloom</h1>
-                     <p class="tagline">${isKo ? '당신의 하루를 아름답게 피워보세요.' : 'Bloom Your Day, Beautifully.'}</p>
-                     
-                     <div class="login-area">
-                        <button class="btn-large" id="google-btn">
-                            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" style="width:20px; vertical-align:middle; margin-right:8px; background:white; border-radius:50%; padding:2px;">
-                            ${t.login}
-                        </button>
-                     </div>
-                     
-                     <div class="scroll-indicator" id="scroll-btn">
-                        <span style="font-size: 0.9rem;">${isKo ? '아래로 스크롤하여 둘러보기' : 'Scroll down to explore'}</span>
-                        <svg class="scroll-arrow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
-                        </svg>
-                     </div>
-                </div>
-        
-                <!-- 2. Intro Section -->
-                <div class="section" id="first-section">
-                    <h2 style="font-family:'Dancing Script'; color:var(--primary-color); font-size:3.5rem; margin-bottom:20px;">
-                        ${isKo ? '계획적인 <span class="font-j">J</span>형을 위한 감성 플래너' : 'For the Structured <span class="font-j">J</span>-Type Mind'}
-                    </h2>
-                    <p style="max-width:750px; margin:0 auto; font-size:1.35rem; line-height:1.8;">
-                        ${isKo 
-                            ? '복잡한 건 싫지만 체계적인 건 좋아하는 당신.<br>Daily Bloom은 <strong>미니멀한 디자인</strong>과 <strong>강력한 스케줄링</strong> 기능을 결합했습니다.<br>친구들과 서로의 하루를 응원하며 목표를 달성해보세요.' 
-                            : 'Minimalist design meets powerful scheduling.<br>Daily Bloom is crafted for those who love structure without the clutter.<br>Share your journey, motivate friends, and achieve your goals together.'}
-                    </p>
-                </div>
-        
-                <!-- 3. Features -->
-                <div class="section" style="background: var(--bg-color);">
-                    <div class="feature-container">
-                        
-                        <!-- Feature 1: Smart Scheduling -->
-                        <div class="feature-stack">
-                            <div class="feature-img-wrapper">
-                                <img src="/assets/CalendarViewScreenshot.png" alt="Smart Scheduling Screenshot">
-                            </div>
-                            <div class="feature-text-center">
-                                <h3>
-                                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                                    ${isKo ? '스마트한 일정 입력' : 'Smart Scheduling'}
-                                </h3>
-                                <p>${isKo ? '텍스트만 입력하세요. 나머지는 알아서 할게요.' : 'Just type. We handle the rest.'}</p>
-                                <div class="feature-bullets">
-                                    <div>• <strong>#d3</strong> : ${isKo ? '3일짜리 여행 일정 자동 생성' : 'Create a 3-day trip bar automatically.'}</div>
-                                    <div>• <strong>#w4</strong> : ${isKo ? '4주 동안 반복되는 주간 회의 등록' : 'Repeat weekly meetings for 4 weeks.'}</div>
-                                </div>
-                            </div>
-                        </div>
-        
-                        <!-- Feature 2: Social Bloom -->
-                        <div class="feature-row reverse">
-                            <div class="feature-text">
-                                <h3>
-                                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
-                                    </svg>
-                                    ${isKo ? '서로의 하루를 응원해요' : 'Bloom Together'}
-                                </h3>
-                                <p>
-                                    ${isKo 
-                                        ? '혼자 하면 지치지만, 함께하면 즐겁습니다.<br>친구의 캘린더에 방문해 <strong>Bloom(응원)</strong>을 남겨주세요.<br><strong>@친구태그</strong>로 약속을 한 번에 공유할 수도 있습니다.' 
-                                        : 'Planning is better with friends.<br>Visit friends\' calendars and leave a <strong>Bloom</strong>.<br>Share events instantly with <strong>@Tag</strong>.'}
-                                </p>
-                            </div>
-                            <div class="feature-img-wrapper">
-                                 <img src="/assets/SocialBloomScreenshot.png" alt="Social Bloom Screenshot">
-                            </div>
-                        </div>
-                        
-                        <!-- Feature 3: Smart Search -->
-                        <div class="feature-row">
-                            <div class="feature-text">
-                                <h3>
-                                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                    ${isKo ? '지난 일정 완벽 검색' : 'Smart Search'}
-                                </h3>
-                                <p>
-                                    ${isKo 
-                                        ? '그때 그 맛집 이름이 뭐였더라?<br>기억나지 않는 날짜도 걱정 마세요.<br><strong>코사인 유사도 검색</strong>으로 키워드만 입력하면 바로 찾아드립니다.' 
-                                        : 'Forgot the date? No problem.<br>Our smart search finds your past events instantly.<br>Just type a keyword, and travel back in time.'}
-                                </p>
-                            </div>
-                            <div class="feature-img-wrapper">
-                                 <img src="/assets/SearchFeatureScreenshot.png" alt="Search Feature Screenshot">
-                            </div>
-                        </div>
-        
-                    </div>
-                </div>
-        
-                <!-- 4. Footer -->
-                <footer>
-                    <div style="margin-bottom:20px;">
-                        <a href="/privacy.html">Privacy Policy</a> | 
-                        <a href="/terms.html">Terms of Service</a>
-                    </div>
-                    <p>&copy; 2026 Daily Bloom. All rights reserved.</p>
-                    <p style="font-size:0.8rem; margin-top:10px;">Created with ❤️ for J-Types.</p>
-                </footer>
-            </div>
-        `;
-
-        // Click to Scroll
-        const scrollBtn = this.shadowRoot.getElementById('scroll-btn');
-        if (scrollBtn) {
-            scrollBtn.addEventListener('click', () => {
-                const firstSection = this.shadowRoot.getElementById('first-section');
-                firstSection.scrollIntoView({ behavior: 'smooth' });
-            });
-        }
-
-        this.shadowRoot.getElementById('google-btn').addEventListener('click', () => {
-            signInWithPopup(auth, provider).catch((error) => {
-                console.error("Login Error:", error);
-                alert("Login failed: " + error.message);
-            });
-        });
-        
-        this.shadowRoot.getElementById('lang-btn').addEventListener('click', () => {
-            store.toggleLang();
-        });
-    }
-}
-customElements.define('app-login', AppLogin);
 
 class MyPage extends BaseComponent {
     render() {
@@ -1795,21 +1597,21 @@ class MyPage extends BaseComponent {
             <div class="my-page-container">
                 <div class="profile-section">
                     <div style="position: relative; cursor: pointer; width: 80px; height: 80px;" id="avatar-container">
-                        <img src="${user.photoURL}" alt="${user.nickname}'s profile" style="width:100%; height:100%; border-radius:50%; object-fit: cover; border: 2px solid var(--primary-color);">
+                        <img src="${user.photoURL || '/assets/logo.svg'}" alt="${escapeHtml(user.nickname)}" style="width:100%; height:100%; border-radius:50%; object-fit: cover; border: 2px solid var(--primary-color);">
                         <div style="position: absolute; bottom: 0; right: 0; background: var(--primary-color); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 5px; box-sizing: border-box;">
                             <img src="/assets/camera.svg" alt="Upload photo" style="width:100%; height:100%;">
                         </div>
                         <input type="file" id="photo-upload" style="display: none;" accept="image/*">
                     </div>
                     <div style="flex-grow: 1; margin-left: 15px;">
-                        <h3 style="margin-bottom: 5px;">${user.nickname}</h3>
-                        <p style="color: var(--accent-color); font-size: 0.9rem;">${user.email}</p>
+                        <h3 style="margin-bottom: 5px;">${escapeHtml(user.nickname)}</h3>
+                        <p style="color: var(--accent-color); font-size: 0.9rem;">${escapeHtml(user.email)}</p>
                     </div>
                 </div>
                 
                 <div class="input-row">
-                    <input type="text" id="nick-input" placeholder="${t.setNickname}" value="${user.nickname}">
-                    <button class="btn-primary" id="save-nick">Save</button>
+                    <input type="text" id="nick-input" placeholder="${t.setNickname}" value="${escapeHtml(user.nickname)}" maxlength="20">
+                    <button class="btn-primary" id="save-nick">${t.save}</button>
                 </div>
 
                 <div style="border-top: 1px solid var(--border-color); margin: 20px 0;"></div>
@@ -1824,7 +1626,7 @@ class MyPage extends BaseComponent {
 
                 <div style="margin-bottom: 15px; text-align: center;">
                     <button class="btn-primary" id="enable-noti-btn" style="width:100%; background: #fff; color: #333; border: 1px solid var(--border-color); padding: 12px; margin-bottom: 10px;">
-                        ${Notification.permission === 'granted' ? t.notiBtnDisable : t.notiBtnEnable}
+                        ${(notificationsSupported() && Notification.permission === 'granted') ? t.notiBtnDisable : t.notiBtnEnable}
                     </button>
                     <button class="btn-primary" id="copy-invite-btn" style="width:100%; background: linear-gradient(45deg, #ffc1cc, #ffb7c5); border:none; padding: 12px;">${t.copyInvite}</button>
                     <div style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">${t.inviteDesc}</div>
@@ -1836,17 +1638,17 @@ class MyPage extends BaseComponent {
 
                 <h3>${t.friendList} (${blooms.length})</h3>
                 <div class="friend-list" style="margin-bottom: 20px;">
-                    ${blooms.length === 0 ? '<p style="grid-column: 1/-1; text-align: center; opacity: 0.6;">No blooms yet. Add a friend!</p>' : ''}
+                    ${blooms.length === 0 ? `<p style="grid-column: 1/-1; text-align: center; opacity: 0.6;">${t.noBlooms}</p>` : ''}
                     ${blooms.map(f => {
                         const isMutual = f.blooms && f.blooms.includes(user.uid);
                         return `
                         <div class="friend-card ${isMutual ? 'mutual' : ''}" data-uid="${f.uid}">
-                            <img src="${f.photoURL || '/assets/logo.svg'}" alt="${f.nickname}'s profile" style="width:40px; height:40px; border-radius:50%; margin-bottom:5px;">
+                            <img src="${f.photoURL || '/assets/logo.svg'}" alt="${escapeHtml(f.nickname)}" style="width:40px; height:40px; border-radius:50%; margin-bottom:5px; object-fit: cover;">
                             <br>
-                            <strong>${f.nickname}</strong>
+                            <strong>${escapeHtml(f.nickname)}</strong>
                             ${isMutual ? `<br><span class="badge" style="margin-top:4px;">${t.mutual} 🌸</span>` : ''}
                             <div class="friend-actions">
-                                <button class="btn-small btn-danger remove-bloom-btn" data-id="${f.uid}">Cancel</button>
+                                <button class="btn-small btn-danger remove-bloom-btn" data-id="${f.uid}">${t.removeBloom}</button>
                             </div>
                         </div>
                         `;
@@ -1862,21 +1664,21 @@ class MyPage extends BaseComponent {
         
         avatarContainer.addEventListener('click', () => fileInput.click());
         
-        fileInput.addEventListener('change', (e) => {
+        fileInput.addEventListener('change', async (e) => {
             const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const base64String = event.target.result;
-                    this.shadowRoot.querySelector('img').src = base64String;
-                    store.updatePhoto(base64String);
-                };
-                reader.readAsDataURL(file);
+            if (!file) return;
+            try {
+                // Photos are stored inline in the user document (1MB limit), so shrink them first
+                const dataUrl = await this.resizeImage(file, 256);
+                await store.updatePhoto(dataUrl);
+            } catch (err) {
+                console.error('Photo upload failed:', err);
+                alert(store.t.alertPhotoError);
             }
         });
 
         this.shadowRoot.getElementById('save-nick').addEventListener('click', () => {
-            const nick = this.shadowRoot.getElementById('nick-input').value;
+            const nick = this.shadowRoot.getElementById('nick-input').value.trim();
             if(nick) store.updateNickname(nick);
         });
 
@@ -1904,7 +1706,7 @@ class MyPage extends BaseComponent {
                 const permission = await Notification.requestPermission();
                 if (permission === 'granted') {
                     alert(store.t.alertNotiSet);
-                    new Notification('Daily Bloom', { body: 'Notifications enabled! 🌸', icon: '/assets/logo.svg' });
+                    store.showSystemNotification(store.t.notiEnabledBody);
                     // Refresh UI to update button text
                     this.render();
                 } else if (permission === 'denied') {
@@ -1948,8 +1750,26 @@ class MyPage extends BaseComponent {
         });
 
         this.shadowRoot.getElementById('logout-btn').addEventListener('click', () => {
-            signOut(auth);
-            location.reload(); 
+            localStorage.removeItem('isLoggedIn');
+            signOut(auth).finally(() => location.reload());
+        });
+    }
+
+    resizeImage(file, maxSize) {
+        return new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.width * scale));
+                canvas.height = Math.max(1, Math.round(img.height * scale));
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.85));
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Unsupported image')); };
+            img.src = url;
         });
     }
 }
@@ -1957,7 +1777,7 @@ customElements.define('my-page', MyPage);
 
 class AppHeader extends BaseComponent {
   render() {
-    const { t, theme, user } = store.state; 
+    const { user } = store.state;
     const strings = store.t;
 
     this.shadowRoot.innerHTML = `
@@ -2085,10 +1905,18 @@ class AppHeader extends BaseComponent {
             align-items: center;
             justify-content: center;
         }
-        .noti-dropdown { 
-            position: absolute; 
-            top: 50px; 
-            right: 0; 
+        .notification-wrapper { position: relative; }
+        .noti-badge {
+            position: absolute; top: -2px; right: -2px;
+            min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+            background: #ff5252; color: #fff; font-size: 0.65rem; font-weight: bold; line-height: 1;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #noti-btn { position: relative; }
+        .noti-dropdown {
+            position: absolute;
+            top: 44px;
+            right: 0;  
             width: 300px;
             background: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -2118,9 +1946,9 @@ class AppHeader extends BaseComponent {
         
         ${store.state.viewingUser ? `
             <div class="viewing-indicator">
-                <img src="${store.state.viewingUser.photoURL || '/assets/logo.svg'}" alt="${store.state.viewingUser.nickname}'s profile" style="width:28px; height:28px; border-radius:50%; border: 2px solid var(--primary-color); object-fit: cover;">
-                <span>${store.state.viewingUser.nickname}'s Bloom</span>
-                <button class="btn-primary" id="home-btn" style="margin-left:10px; font-size:0.7rem; padding:4px 10px;">Back Home</button>
+                <img src="${store.state.viewingUser.photoURL || '/assets/logo.svg'}" alt="${escapeHtml(store.state.viewingUser.nickname)}" style="width:28px; height:28px; border-radius:50%; border: 2px solid var(--primary-color); object-fit: cover;">
+                <span>${format(strings.friendsBloom, { name: escapeHtml(store.state.viewingUser.nickname) })}</span>
+                <button class="btn-primary" id="home-btn" style="margin-left:10px; font-size:0.7rem; padding:4px 10px;">${strings.backHome}</button>
             </div>
         ` : (store.state.user ? `
             <div class="search-container" id="search-container">
@@ -2147,23 +1975,16 @@ class AppHeader extends BaseComponent {
                         ${store.state.notifications.filter(n => !n.read).length > 0 ? `<div class="noti-badge">${store.state.notifications.filter(n => !n.read).length}</div>` : ''}
                     </button>
                     <div class="noti-dropdown" id="noti-dropdown">
-                        ${store.state.notifications.length === 0 ? '<div style="padding:20px; text-align:center; opacity:0.6;">No notifications</div>' : ''}
+                        ${store.state.notifications.length === 0 ? `<div style="padding:20px; text-align:center; opacity:0.6;">${strings.noNotifications}</div>` : ''}
                         ${store.state.notifications.map(n => {
-                            let displayText = n.message;
-                            if (n.messageKey && strings[n.messageKey]) {
-                                displayText = strings[n.messageKey];
-                                if (n.messageParams) {
-                                    for (const key in n.messageParams) {
-                                        displayText = displayText.replace(`{${key}}`, n.messageParams[key]);
-                                    }
-                                }
-                            }
+                            const displayText = escapeHtml(store.formatNotification(n));
+                            const typeLabel = n.type === 'bloom' ? strings.notiTypeBloom : n.type === 'tag' ? strings.notiTypeTag : strings.notiTypeComment;
                             return `
                             <div class="noti-item ${n.read ? 'read' : ''}" data-id="${n.id}">
                                 <div style="flex-grow:1;">
-                                    <strong>${n.type === 'bloom' ? '🌸 Bloom' : n.type === 'tag' ? '📌 Tag' : '💬 Bloom'}</strong><br>
+                                    <strong>${typeLabel}</strong><br>
                                     ${displayText}
-                                    ${n.date ? `<div style="font-size:0.7rem; color:var(--primary-color); margin-top:4px;">Date: ${n.date}</div>` : ''}
+                                    ${n.date ? `<div style="font-size:0.7rem; color:var(--primary-color); margin-top:4px;">${format(strings.notiDate, { date: n.date })}</div>` : ''}
                                 </div>
                                 <button class="noti-delete-btn" data-id="${n.id}">&times;</button>
                             </div>
@@ -2188,10 +2009,13 @@ class AppHeader extends BaseComponent {
     const searchToggleBtn = this.shadowRoot.getElementById('search-toggle-btn');
 
     const closeSearch = (e) => {
-        // Close if clicking outside search container and not on the toggle button
-        if (searchContainer.classList.contains('active') && 
-            !searchContainer.contains(e.target) && 
-            (!searchToggleBtn || !searchToggleBtn.contains(e.target))) {
+        // Close if clicking outside the search container and not on the toggle button.
+        // (composedPath: at document level e.target is retargeted to the <app-header> host)
+        if (!searchContainer) return;
+        const path = e.composedPath();
+        if (searchContainer.classList.contains('active') &&
+            !path.includes(searchContainer) &&
+            (!searchToggleBtn || !path.includes(searchToggleBtn))) {
             searchContainer.classList.remove('active');
             searchResults.classList.remove('active');
             searchInput.value = '';
@@ -2243,7 +2067,7 @@ class AppHeader extends BaseComponent {
                         const item = g.items[0];
                         return `
                             <div class="search-item" data-date="${item.date}">
-                                <div class="search-item-text">${item.text}</div>
+                                <div class="search-item-text">${escapeHtml(item.text)}</div>
                                 <div class="search-item-date">${item.date}</div>
                             </div>
                         `;
@@ -2251,7 +2075,7 @@ class AppHeader extends BaseComponent {
                         return `
                             <div class="search-group" data-idx="${idx}">
                                 <div class="search-item group-header">
-                                    <div class="search-item-text">${g.text} <span style="color:var(--primary-color); font-size:0.8rem;">(${count})</span></div>
+                                    <div class="search-item-text">${escapeHtml(g.text)} <span style="color:var(--primary-color); font-size:0.8rem;">(${count})</span></div>
                                     <div class="search-item-date">▾</div>
                                 </div>
                                 <div class="group-items hidden" id="group-${idx}">
@@ -2297,7 +2121,9 @@ class AppHeader extends BaseComponent {
         });
     }
 
-    // Add global listener for search closing
+    // Global listener for search closing (replace the one from the previous render to avoid leaks)
+    if (this._closeSearch) document.removeEventListener('click', this._closeSearch);
+    this._closeSearch = closeSearch;
     document.addEventListener('click', closeSearch);
 
     const homeBtn = this.shadowRoot.getElementById('home-btn');
@@ -2311,14 +2137,18 @@ class AppHeader extends BaseComponent {
     const notiDropdown = this.shadowRoot.getElementById('noti-dropdown');
     
     const closeNoti = (e) => {
-        if (notiDropdown && notiDropdown.classList.contains('active') && 
-            !notiDropdown.contains(e.target) && 
-            !notiBtn.contains(e.target)) {
+        if (!notiDropdown || !notiBtn) return;
+        const path = e.composedPath();
+        if (notiDropdown.classList.contains('active') &&
+            !path.includes(notiDropdown) &&
+            !path.includes(notiBtn)) {
             notiDropdown.classList.remove('active');
         }
     };
 
-    // Add global listener for notification closing
+    // Global listener for notification closing (replace the one from the previous render)
+    if (this._closeNoti) document.removeEventListener('click', this._closeNoti);
+    this._closeNoti = closeNoti;
     document.addEventListener('click', closeNoti);
 
     if(notiBtn) {
@@ -2351,7 +2181,7 @@ class AppHeader extends BaseComponent {
                         if(emailInput) {
                             emailInput.value = n.senderEmail || '';
                             emailInput.focus();
-                            alert(`Paste this email to Bloom back: ${n.senderEmail}`);
+                            if (n.senderEmail) alert(format(store.t.alertBloomBack, { email: n.senderEmail }));
                         }
                     }, 100);
                 } else if (n.type === 'comment' || n.type === 'tag') {
@@ -2374,7 +2204,7 @@ class AppHeader extends BaseComponent {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const id = btn.dataset.id;
-                if(confirm("알림을 삭제하시겠습니까?")) {
+                if(confirm(store.t.alertConfirmDeleteNoti)) {
                     store.deleteNotification(id);
                 }
             });
@@ -2405,18 +2235,14 @@ customElements.define('app-header', AppHeader);
 
 class GoalList extends BaseComponent {
     render() {
-        const { currentDate, goals, viewingUser, lang } = store.state;
+        const { currentDate, goals, viewingUser } = store.state;
         const monthStr = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
         const currentGoals = goals[monthStr] || [];
         const t = store.t;
 
         let title = `${t.goalsTitle} (${monthStr})`;
         if (viewingUser) {
-            if (lang === 'ko') {
-                title = `${viewingUser.nickname}의 목표 (${monthStr})`;
-            } else {
-                title = `${viewingUser.nickname}'s Goals (${monthStr})`;
-            }
+            title = `${format(t.friendsGoals, { name: escapeHtml(viewingUser.nickname) })} (${monthStr})`;
         }
 
         this.shadowRoot.innerHTML = `
@@ -2432,14 +2258,14 @@ class GoalList extends BaseComponent {
             <div class="card goal-container">
                 <h3>${title}</h3>
                 <div class="list">
-                    ${currentGoals.length === 0 ? `<p style="opacity:0.6; font-size:0.9rem;">${t.noGoals} ${lang === 'ko' ? '목표를 추가하여 한 달을 계획해보세요!' : 'Add a goal to plan your month!'}</p>` : ''}
+                    ${currentGoals.length === 0 ? `<p style="opacity:0.6; font-size:0.9rem;">${t.noGoals} ${t.noGoalsHint}</p>` : ''}
                     ${currentGoals.map(g => `
                         <div class="goal-item">
                             ${viewingUser ? 
                                 (g.completed ? '<span style="width: 13px; text-align: center; color: var(--primary-color); font-weight: bold;">✔</span>' : '<span style="width: 13px; text-align: center; color: var(--text-color); font-weight: bold;">•</span>') : 
                                 `<input type="checkbox" ${g.completed ? 'checked' : ''} data-id="${g.id}">`
                             }
-                            <span style="flex-grow:1" class="${g.completed ? 'completed' : ''}">${g.text}</span>
+                            <span style="flex-grow:1" class="${g.completed ? 'completed' : ''}">${escapeHtml(g.text)}</span>
                             ${!viewingUser ? `<button class="delete-goal-btn" data-id="${g.id}">×</button>` : ''}
                         </div>
                     `).join('')}
@@ -2719,7 +2545,7 @@ class CalendarView extends BaseComponent {
                                     }
 
                                     const checkmark = t.completed ? '✔ ' : '';
-                                    const content = taskText ? `<span>${checkmark}${taskText}</span>` : (isMulti ? '&nbsp;' : `<span>${checkmark}</span>`);
+                                    const content = taskText ? `<span>${checkmark}${escapeHtml(taskText)}</span>` : (isMulti ? '&nbsp;' : `<span>${checkmark}</span>`);
 
                                     return `<div class="task-preview ${t.completed ? 'completed' : ''} ${multiClass}">${content}</div>`;
                                 }).join('')}
@@ -2758,7 +2584,8 @@ class CalendarView extends BaseComponent {
             const closeOverlay = (e) => {
                 const overlay = this.shadowRoot.getElementById('jump-overlay');
                 const titleDisplay = this.shadowRoot.getElementById('title-display');
-                if (this.isJumping && overlay && !overlay.contains(e.target) && !titleDisplay.contains(e.target)) {
+                const path = e.composedPath();
+                if (this.isJumping && overlay && !path.includes(overlay) && !path.includes(titleDisplay)) {
                     this.isJumping = false;
                     this.render();
                     document.removeEventListener('click', closeOverlay);
@@ -2776,233 +2603,85 @@ class CalendarView extends BaseComponent {
 customElements.define('calendar-view', CalendarView);
 
 class DailyView extends BaseComponent {
-
     render() {
-
-        const { selectedDate, viewingUser, lang } = store.state;
-
+        const { selectedDate, viewingUser } = store.state;
         if (!selectedDate) {
-
             this.shadowRoot.innerHTML = `
-
                 <style>@import url('/style.css'); .placeholder { text-align: center; padding: 40px; color: var(--text-color); opacity: 0.6; background: var(--surface-color); border-radius: 12px; display: flex; align-items: center; justify-content: center; height: 100%; } :host { height: 100%; }</style>
-
                 <div class="placeholder"><p>${store.t.selectDatePrompt}</p></div>
-
             `;
-
             return;
-
         }
-
         const dateStr = selectedDate;
-
         const targetUid = viewingUser ? viewingUser.uid : store.state.user.uid;
-
         const commentKey = `${targetUid}_${dateStr}`;
-
-        
-
         if(!store.state.comments[commentKey]) store.loadComments(dateStr);
-
-
-
                 // Filter tasks for privacy
-
-
-
                 const rawTasks = store.state.tasks[dateStr] || [];
-
-
-
                 const tasks = rawTasks.filter(t => {
-
-
-
                     // If viewing my own, show everything
-
-
-
                     if (!viewingUser) return true;
-
-
-
-                    
-
-
-
                     // If viewing friend:
-
-
-
                     // 1. Hide private tasks
-
-
-
                     if (t.isPrivate) return false;
-
-
-
-                    
-
-
-
                     // 2. Hide tagged tasks if I am not in the list
-
-
-
                     if (t.taggedUsers && !t.taggedUsers.includes(store.state.user.uid)) {
-
-
-
                         return false;
-
-
-
                     }
-
-
-
-                    
-
-
-
                     return true;
-
-
-
                 });
-
-
-
-        
-
-
-
                 const comments = store.state.comments[commentKey] || [];
-
-
-
-        let taskTitle = 'Tasks';
-
+        let taskTitle = store.t.tasksTitle;
         if (viewingUser) {
-
-            if (lang === 'ko') {
-
-                taskTitle = `${viewingUser.nickname}의 일정`;
-
-            } else {
-
-                taskTitle = `${viewingUser.nickname}'s Tasks`;
-
-            }
-
+            taskTitle = format(store.t.friendsTasks, { name: escapeHtml(viewingUser.nickname) });
         }
-
-
-
         this.shadowRoot.innerHTML = `
-
                         <style>
-
                             @import url('/style.css');
-
                             :host { display: block; }
-
                             .daily-panel { background: var(--surface-color); border-radius: 12px; padding: 20px; min-height: 200px; display: block; position: relative; }
-
-                            
-
                             #help-trigger {
-
                                 position: absolute;
-
                                 top: 18px;
-
                                 right: 20px;
-
                                 background: none;
-
                                 border: none;
-
                                 font-size: 1.2rem;
-
                                 cursor: pointer;
-
                                 opacity: 0.7;
-
                                 transition: transform 0.2s;
-
                                 z-index: 11;
-
                             }
-
                             #help-trigger:hover { transform: scale(1.2); opacity: 1; }
-
-            
-
                             .task-item, .comment-item { border-bottom: 1px solid var(--border-color); padding: 10px 0; }
-
                             .task-item.dragging { opacity: 0.5; background: var(--bg-color); border: 1px dashed var(--primary-color); }
-
-                            
-
                             .mobile-close { display: none; position: absolute; top: 15px; right: 15px; font-size: 1.5rem; color: var(--text-color); cursor: pointer; z-index: 10; }
-
-            
-
                             @media (max-width: 1024px) {
-
                                 :host {
-
                                     position: fixed;
-
                                     top: 0;
-
                                     left: 0;
-
                                     width: 100%;
-
                                     height: 100%;
-
                                     background: rgba(0,0,0,0.5);
-
                                     z-index: 2000;
-
                                     display: flex;
-
                                     justify-content: center;
-
                                     align-items: center;
-
                                     padding: 20px;
-
                                     box-sizing: border-box;
-
                                 }
-
                                 .daily-panel {
-
                                     width: 100%;
-
                                     max-width: 500px;
-
                                     max-height: 80vh;
-
                                     overflow-y: auto;
-
                                     box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-
                                 }
-
                                 .mobile-close { display: block; top: 15px; right: 15px; line-height: 1; }
-
                                 /* Offset help button when close button is visible */
-
                                 #help-trigger { right: 55px; top: 15px; } /* Aligned top with close button */
-
                             }
-
                                 .friend-suggestions {
                                     position: absolute;
                                     bottom: 100%;
@@ -3021,1074 +2700,386 @@ class DailyView extends BaseComponent {
                                 .suggestion-item { padding: 8px 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
                                 .suggestion-item:hover { background: var(--bg-color); }
                                 .suggestion-item img { width: 24px; height: 24px; border-radius: 50%; }
-
                                 .input-group { display: flex; gap: 8px; margin-top: 10px; position: relative; width: 100%; align-items: center; }
                                 .input-group input { flex: 1; min-width: 0; }
                                 .input-group button { flex-shrink: 0; white-space: nowrap; }
-
                         </style>
-
-                        
-
                                                 <div class="daily-panel">
-
-                        
-
                                                     <span class="mobile-close" id="close-view">&times;</span>
-
-                        
-
-                                                    <button id="help-trigger" title="사용법 보기" style="background:none; border:none; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center;">
-
-                        
-
+                                                    <button id="help-trigger" title="${store.t.helpTooltip}" style="background:none; border:none; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center;">
                                                         <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFC1CC" xmlns="http://www.w3.org/2000/svg">
-
-                        
-
                                                             <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/>
-
-                        
-
                                                         </svg>
-
-                        
-
                                                     </button>
-
-                        
-
                                                     <h2 style="margin-bottom:10px;">${dateStr}</h2>
-
-                        
-
                                                     <div class="section-title">${taskTitle}</div>
-
                                 <div id="task-list">
-
-                                    ${tasks.length === 0 ? `<p style="opacity:0.6; font-size:0.9rem; text-align: center; padding: 20px 0;">${store.t.noTasks}<br><span style="font-size:0.8rem;">${lang === 'ko' ? '새로운 일정을 추가하고 하루를 채워보세요.' : 'Add a new task and fill your day.'}</span></p>` : ''}
-
+                                    ${tasks.length === 0 ? `<p style="opacity:0.6; font-size:0.9rem; text-align: center; padding: 20px 0;">${store.t.noTasks}<br><span style="font-size:0.8rem;">${store.t.noTasksHint}</span></p>` : ''}
                                     ${tasks.map((t, index) => {
-
                         const isMulti = t.duration && t.duration > 1;
-                        
                         // Check permission: Owner OR Tagged
                         const canEdit = !viewingUser || (t.taggedUsers && t.taggedUsers.includes(store.state.user.uid));
-
                         return `
-
                                                 <div class="task-item" draggable="${!viewingUser}" data-index="${index}" style="display:flex; flex-direction: column; gap: 5px; cursor:${viewingUser ? 'default' : 'grab'}; padding: 8px 0;">
-
                                                     <div style="display:flex; align-items:center; gap:12px; width: 100%;">
-
                                                                                                                                                                         <input type="checkbox" ${t.completed ? 'checked' : ''} data-id="${t.id}" ${viewingUser ? 'disabled' : ''}>
-
                                                                                                                                                                         <span style="flex-grow:1" class="task-text ${t.completed ? 'completed' : ''}">
-
-                                                                                                                                                                            ${t.text}
-
+                                                                                                                                                                            ${escapeHtml(t.text)}
                                                                                                                                                                             ${t.isPrivate ? '<img src="/assets/lock.svg" style="width:14px; height:14px; vertical-align:middle; margin-left:5px; opacity:0.6;">' : ''}
-
                                                                                                                                                                         </span>
-
                                                                                                                                                                     </div>
-
                             ${canEdit ? `
-
                                 <div style="display:flex; gap:8px; margin-left: 28px;">
-
-                                    <button class="edit-task-btn" data-id="${t.id}" data-text="${t.text}" style="background:none; border:none; color:var(--accent-color); font-size:0.7rem; cursor:pointer; padding:0;">Edit</button>
-
-                                    <button class="delete-task-btn" data-id="${t.id}" style="background:none; border:none; color:#ff5252; font-size:0.7rem; cursor:pointer; padding:0;">Delete</button>
-
+                                    <button class="edit-task-btn" data-id="${t.id}" style="background:none; border:none; color:var(--accent-color); font-size:0.7rem; cursor:pointer; padding:0;">${store.t.edit}</button>
+                                    <button class="delete-task-btn" data-id="${t.id}" style="background:none; border:none; color:#ff5252; font-size:0.7rem; cursor:pointer; padding:0;">${store.t.delete}</button>
                                 </div>
-
                             ` : ''}
-
                         </div>
-
                         `;
-
                     }).join('')}
-
                 </div>
-
                                                 ${!viewingUser ? `
-
                                                     <div class="input-group">
-
                                                         <input type="text" id="task-input" placeholder="${store.t.addTask}" style="flex-grow:1" autocomplete="off">
-
                                                         <button id="lock-btn" class="btn-icon" style="border:1px solid var(--border-color); border-radius:8px; width:36px; height:36px; margin-right:5px; opacity:0.5; padding: 6px;">
-
                                                             <img src="/assets/lock.svg" style="width:100%; height:100%;">
-
                                                         </button>
-
                                                         <button class="btn-primary" id="add-task-btn">+</button>
-
                                                         <div class="friend-suggestions" id="suggestions"></div>
-
                                                     </div>
-
                                                 ` : ''}
-
-
-
                 <div class="section-title" style="margin-top: 20px;">${store.t.commentsTitle}</div>
-
                                 <div id="comment-list" style="overflow-y:auto; max-height: 300px;">
-
                                     ${comments.length === 0 ? `<p style="opacity:0.5; font-size:0.85rem; text-align: center; margin: 15px 0;">${store.t.noComments}</p>` : ''}
-
                                     ${(() => {
-
                                         // Threading Logic for display
-
                                         const topLevel = comments.filter(c => !c.parentId);
-
                                         const replies = comments.filter(c => c.parentId);
-
-                                        
-
                                         return topLevel.map(c => {
-
                                             const isAuthor = store.state.user && c.fromUserId === store.state.user.uid;
-
                                             const childReplies = replies.filter(r => r.parentId === c.id);
-
-                                            
-
                                             return `
-
                                             <div class="comment-container" style="margin-bottom: 15px;">
-
                                                 <div class="comment-item" style="display:flex; gap:10px; align-items:flex-start;">
-
-                                                    <img src="${c.authorPhoto || '/assets/logo.svg'}" alt="${c.author}'s profile" style="width:30px; height:30px; border-radius:50%; object-fit:cover; margin-top:3px; cursor:pointer;" class="commenter-avatar" data-uid="${c.fromUserId}">
-
+                                                    <img src="${c.authorPhoto || '/assets/logo.svg'}" alt="${escapeHtml(c.author)}" style="width:30px; height:30px; border-radius:50%; object-fit:cover; margin-top:3px; cursor:pointer;" class="commenter-avatar" data-uid="${c.fromUserId}">
                                                     <div style="flex-grow:1;">
-
                                                         <div style="display:flex; justify-content:space-between; align-items:center;">
-
-                                                            <div style="font-weight:bold; font-size:0.8rem; color:var(--primary-hover); cursor:pointer;" class="commenter-name" data-uid="${c.fromUserId}">${c.author}</div>
-
+                                                            <div style="font-weight:bold; font-size:0.8rem; color:var(--primary-hover); cursor:pointer;" class="commenter-name" data-uid="${c.fromUserId}">${escapeHtml(c.author)}</div>
                                                             <div style="display:flex; gap:8px;">
-
-                                                                <button class="reply-comment-btn" data-id="${c.id}" style="background:none; border:none; color:var(--primary-color); font-size:0.7rem; cursor:pointer; padding:0;">Reply</button>
-
+                                                                <button class="reply-comment-btn" data-id="${c.id}" style="background:none; border:none; color:var(--primary-color); font-size:0.7rem; cursor:pointer; padding:0;">${store.t.reply}</button>
                                                                 ${isAuthor ? `
-
-                                                                    <button class="edit-comment-btn" data-id="${c.id}" data-text="${c.text}" style="background:none; border:none; color:var(--accent-color); font-size:0.7rem; cursor:pointer; padding:0;">Edit</button>
-
-                                                                    <button class="delete-comment-btn" data-id="${c.id}" style="background:none; border:none; color:#ff5252; font-size:0.7rem; cursor:pointer; padding:0;">Delete</button>
-
+                                                                    <button class="edit-comment-btn" data-id="${c.id}" style="background:none; border:none; color:var(--accent-color); font-size:0.7rem; cursor:pointer; padding:0;">${store.t.edit}</button>
+                                                                    <button class="delete-comment-btn" data-id="${c.id}" style="background:none; border:none; color:#ff5252; font-size:0.7rem; cursor:pointer; padding:0;">${store.t.delete}</button>
                                                                 ` : ''}
-
                                                             </div>
-
                                                         </div>
-
-                                                        <div class="comment-text" style="font-size:0.9rem;">${c.text}</div>
-
+                                                        <div class="comment-text" style="font-size:0.9rem;">${escapeHtml(c.text)}</div>
                                                         <!-- Inline Reply Input Container -->
-
                                                         <div class="reply-input-container hidden" id="reply-to-${c.id}" style="margin-top:10px;"></div>
-
                                                     </div>
-
                                                 </div>
-
                                                                                                 <!-- Render Child Replies -->
-
                                                                                                 ${childReplies.map(r => {
-
                                                                                                     const isReplyAuthor = store.state.user && r.fromUserId === store.state.user.uid;
-
                                                                                                     return `
-
                                                                                                     <div class="comment-item reply" style="display:flex; gap:10px; align-items:flex-start; margin-left: 40px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
-
                                                                                                         <div style="font-size: 0.8rem; opacity: 0.4;">↳</div>
-
-                                                                                                        <img src="${r.authorPhoto || '/assets/logo.svg'}" alt="${r.author}'s profile" style="width:24px; height:24px; border-radius:50%; object-fit:cover; margin-top:2px; cursor:pointer;" class="commenter-avatar" data-uid="${r.fromUserId}">
-
+                                                                                                        <img src="${r.authorPhoto || '/assets/logo.svg'}" alt="${escapeHtml(r.author)}" style="width:24px; height:24px; border-radius:50%; object-fit:cover; margin-top:2px; cursor:pointer;" class="commenter-avatar" data-uid="${r.fromUserId}">
                                                                                                         <div style="flex-grow:1;">
-
                                                                                                             <div style="display:flex; justify-content:space-between; align-items:center;">
-
-                                                                                                                <div style="font-weight:bold; font-size:0.75rem; color:var(--primary-hover); cursor:pointer;" class="commenter-name" data-uid="${r.fromUserId}">${r.author}</div>
-
+                                                                                                                <div style="font-weight:bold; font-size:0.75rem; color:var(--primary-hover); cursor:pointer;" class="commenter-name" data-uid="${r.fromUserId}">${escapeHtml(r.author)}</div>
                                                                                                                 <div style="display:flex; gap:8px;">
-
-                                                                                                                    <button class="reply-comment-btn" data-id="${c.id}" data-reply-to="${r.author}" style="background:none; border:none; color:var(--primary-color); font-size:0.65rem; cursor:pointer; padding:0;">Reply</button>
-
+                                                                                                                    <button class="reply-comment-btn" data-id="${c.id}" data-reply-to="${escapeHtml(r.author)}" style="background:none; border:none; color:var(--primary-color); font-size:0.65rem; cursor:pointer; padding:0;">${store.t.reply}</button>
                                                                                                                     ${isReplyAuthor ? `
-
-                                                                                                                        <button class="edit-comment-btn" data-id="${r.id}" data-text="${r.text}" style="background:none; border:none; color:var(--accent-color); font-size:0.65rem; cursor:pointer; padding:0;">Edit</button>
-
-                                                                                                                        <button class="delete-comment-btn" data-id="${r.id}" style="background:none; border:none; color:#ff5252; font-size:0.65rem; cursor:pointer; padding:0;">Delete</button>
-
+                                                                                                                        <button class="edit-comment-btn" data-id="${r.id}" style="background:none; border:none; color:var(--accent-color); font-size:0.65rem; cursor:pointer; padding:0;">${store.t.edit}</button>
+                                                                                                                        <button class="delete-comment-btn" data-id="${r.id}" style="background:none; border:none; color:#ff5252; font-size:0.65rem; cursor:pointer; padding:0;">${store.t.delete}</button>
                                                                                                                     ` : ''}
-
                                                                                                                 </div>
-
                                                                                                             </div>
-
-                                                                                                            <div class="comment-text" style="font-size:0.85rem;">${r.text}</div>
-
+                                                                                                            <div class="comment-text" style="font-size:0.85rem;">${escapeHtml(r.text)}</div>
                                                                                                         </div>
-
                                                                                                     </div>
-
                                                                                                     `;
-
                                                                                                 }).join('')}
-
                                                                                             </div>
-
                                                                                             `;
-
                                                                                         }).join('');
-
                                                                                     })()}
-
                                                                                 </div>
-
                                                                 <div class="input-group" style="margin-top: 5px;">
-
                                                                     <input type="text" id="comment-input" placeholder="${store.t.addComment}" style="flex-grow:1">
-
                                                                     <button class="btn-primary" id="add-comment-btn">${store.t.send}</button>
-
                                                                 </div>
-
                                                             </div>
-
                                                         `;
-
-                                                        
-
                                                                 const closeBtn = this.shadowRoot.getElementById('close-view');
-
-                                                        
-
                                                                 if(closeBtn) closeBtn.addEventListener('click', () => store.setState({ selectedDate: null }));
-
-                                                        
-
-                                                        
-
-                                                        
-
                                                                 const helpBtn = this.shadowRoot.getElementById('help-trigger');
-
-                                                        
-
                                                                 if(helpBtn) {
-
-                                                        
-
                                                                     helpBtn.addEventListener('click', () => {
-
-                                                        
-
                                                                         const helpModal = document.createElement('help-modal');
-
-                                                        
-
                                                                         document.body.appendChild(helpModal);
-
-                                                        
-
                                                                     });
-
-                                                        
-
                                                                 }
-
-                                                        
-
-                                                        
-
-                                                        
-
                                                                 this.shadowRoot.querySelectorAll('.commenter-name, .commenter-avatar').forEach(el => {
-
                                                             el.addEventListener('click', () => {
-
                                                                 const uid = el.dataset.uid;
-
                                                                 if(uid) store.visitUserByUid(uid);
-
                                                             });
-
                                                         });
-
-                                                
-
                                                                         this.shadowRoot.querySelectorAll('.edit-comment-btn').forEach(btn => {
-
                                                                             btn.addEventListener('click', () => {
-
                                                                                 const id = btn.dataset.id;
-
                                                                                 const commentItem = btn.closest('.comment-item');
-
                                                                                 const textDiv = commentItem.querySelector('.comment-text');
-
                                                                                 const oldText = textDiv.textContent;
-
-                                                                
-
                                                                                 // Toggle inline edit mode
-
                                                                                 textDiv.innerHTML = `
-
                                                                                     <div style="display:flex; gap:5px; margin-top:5px;">
-
-                                                                                        <input type="text" class="edit-input" value="${oldText}" style="flex-grow:1; font-size:0.9rem; padding:4px 8px;">
-
-                                                                                        <button class="save-edit-btn btn-primary" style="font-size:0.7rem; padding:4px 8px;">Save</button>
-
-                                                                                        <button class="cancel-edit-btn" style="background:none; border:1px solid var(--border-color); border-radius:12px; font-size:0.7rem; padding:4px 8px; cursor:pointer; color:var(--text-color);">Cancel</button>
-
+                                                                                        <input type="text" class="edit-input" value="${escapeHtml(oldText)}" style="flex-grow:1; font-size:0.9rem; padding:4px 8px;">
+                                                                                        <button class="save-edit-btn btn-primary" style="font-size:0.7rem; padding:4px 8px;">${store.t.save}</button>
+                                                                                        <button class="cancel-edit-btn" style="background:none; border:1px solid var(--border-color); border-radius:12px; font-size:0.7rem; padding:4px 8px; cursor:pointer; color:var(--text-color);">${store.t.cancel}</button>
                                                                                     </div>
-
                                                                                 `;
-
-                                                                
-
                                                                                 const editInput = textDiv.querySelector('.edit-input');
-
                                                                                 editInput.focus();
-
-                                                                
-
                                                                                 textDiv.querySelector('.save-edit-btn').addEventListener('click', () => {
-
                                                                                     const newText = editInput.value.trim();
-
                                                                                     if (newText && newText !== oldText) {
-
                                                                                         store.updateComment(id, newText);
-
                                                                                     } else {
-
                                                                                         textDiv.textContent = oldText; // Restore if no change
-
                                                                                     }
-
                                                                                 });
-
-                                                                
-
                                                                                 textDiv.querySelector('.cancel-edit-btn').addEventListener('click', () => {
-
                                                                                     textDiv.textContent = oldText;
-
                                                                                 });
-
-                                                                
-
                                                                                 editInput.addEventListener('keypress', (e) => {
-
                                                                                     if (e.key === 'Enter') {
-
                                                                                         const newText = editInput.value.trim();
-
                                                                                         if (newText && newText !== oldText) {
-
                                                                                             store.updateComment(id, newText);
-
                                                                                         } else {
-
                                                                                             textDiv.textContent = oldText;
-
                                                                                         }
-
                                                                                     }
-
                                                                                 });
-
                                                                             });
-
                                                                         });
-
-                                                                
-
                                                                         // Reply Logic
-
                                                                         this.shadowRoot.querySelectorAll('.reply-comment-btn').forEach(btn => {
-
                                                                             btn.addEventListener('click', () => {
-
                                                                                 const id = btn.dataset.id;
-
                                                                                 const replyTo = btn.dataset.replyTo;
-
                                                                                 const container = this.shadowRoot.getElementById(`reply-to-${id}`);
-
-                                                                                
-
                                                                                 if (!container.classList.contains('hidden')) {
-
                                                                                     container.classList.add('hidden');
-
                                                                                     return;
-
                                                                                 }
-
-                                                                
-
                                                                                 container.innerHTML = `
-
                                                                                     <div style="display:flex; flex-direction:column; gap:5px; padding: 10px; background: rgba(0,0,0,0.03); border-radius: 8px;">
-
-                                                                                        <div style="font-size:0.7rem; opacity:0.6; margin-left:5px;">Replying to ${replyTo ? replyTo : 'comment'}...</div>
-
+                                                                                        <div style="font-size:0.7rem; opacity:0.6; margin-left:5px;">${replyTo ? format(store.t.replyingTo, { name: escapeHtml(replyTo) }) : store.t.replyingToComment}</div>
                                                                                         <div style="display:flex; gap:5px;">
-
-                                                                                            <input type="text" class="reply-input" placeholder="답글을 남겨보세요..." style="flex-grow:1; font-size:0.8rem; padding:6px 10px;">
-
-                                                                                            <button class="send-reply-btn btn-primary" style="font-size:0.7rem; padding:6px 12px;">Send</button>
-
+                                                                                            <input type="text" class="reply-input" placeholder="${store.t.replyPlaceholder}" style="flex-grow:1; font-size:0.8rem; padding:6px 10px;">
+                                                                                            <button class="send-reply-btn btn-primary" style="font-size:0.7rem; padding:6px 12px;">${store.t.send}</button>
                                                                                         </div>
-
                                                                                     </div>
-
                                                                                 `;
-
                                                                                 container.classList.remove('hidden');
-
-                                                                                
-
                                                                                 const input = container.querySelector('.reply-input');
-
                                                                                 input.focus();
-
-                                                                
-
                                                                                 const sendReply = async () => {
-
                                                                                     const val = input.value.trim();
-
                                                                                     if (val) {
-
                                                                                         // If replying to a person, we can prefix with @Name but the logic already notifies everyone in thread.
-
                                                                                         await store.addComment(dateStr, val, id);
-
                                                                                         container.classList.add('hidden');
-
                                                                                     }
-
                                                                                 };
-
-                                                                
-
                                                                                 container.querySelector('.send-reply-btn').addEventListener('click', sendReply);
-
                                                                                 input.addEventListener('keypress', (e) => { if(e.key === 'Enter') sendReply(); });
-
                                                                             });
-
                                                                         });
-
-                                                
-
                                                         this.shadowRoot.querySelectorAll('.delete-comment-btn').forEach(btn => {
-
             btn.addEventListener('click', () => {
-
                 const id = btn.dataset.id;
-
                 store.deleteComment(id);
-
             });
-
         });
-
-
-
         const addComment = () => { const input = this.shadowRoot.getElementById('comment-input'); if (input.value.trim()) { store.addComment(dateStr, input.value.trim()); input.value = ''; } };
-
         this.shadowRoot.getElementById('add-comment-btn').addEventListener('click', addComment);
-
         this.shadowRoot.getElementById('comment-input').addEventListener('keypress', (e) => { if(e.key==='Enter') addComment(); });
-
-
-
         this.shadowRoot.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', (e) => store.toggleTask(dateStr, e.target.dataset.id)));
-
-        
-
         this.shadowRoot.querySelectorAll('.delete-task-btn').forEach(btn => btn.addEventListener('click', (e) => {
-
-            if(confirm("이 일정을 삭제할까요?")) {
-
-                store.deleteTask(dateStr, e.target.dataset.id);
-
-            }
-
+            store.deleteTask(dateStr, e.target.dataset.id); // asks for confirmation itself
         }));
-
-
-
                 this.shadowRoot.querySelectorAll('.edit-task-btn').forEach(btn => {
-
-
-
                     btn.addEventListener('click', () => {
-
-
-
                         const id = btn.dataset.id;
-
-
-
                         const taskItem = btn.closest('.task-item');
-
-
-
                         const textSpan = taskItem.querySelector('.task-text');
-
-
-
-                        const originalText = btn.dataset.text; 
-
-
-
-                        
-
-
-
-                        // Find current privacy state. We can infer it from the icon existence or data attribute.
-
-
-
-                        // Better to look up the task object from store state to be sure.
-
-
-
-                        const currentTask = store.state.tasks[dateStr].find(t => t.id === id);
-
-
-
-                        let isLocked = currentTask ? currentTask.isPrivate : false;
-
-
-
-        
-
-
-
+                        const currentTask = (store.state.tasks[dateStr] || []).find(t => t.id === id);
+                        if (!currentTask) return;
+                        const originalText = currentTask.text;
+                        let isLocked = !!currentTask.isPrivate;
                         // Toggle inline edit mode
-
-
-
                         textSpan.innerHTML = `
-
-
-
                             <div style="display:flex; gap:5px; margin-top:5px; align-items:center; flex-wrap: wrap;">
-
-
-
-                                <input type="text" class="edit-task-input" value="${originalText}" style="flex: 1; min-width: 150px; font-size:0.9rem; padding:4px 8px;">
-
-
-
+                                <input type="text" class="edit-task-input" value="${escapeHtml(originalText)}" style="flex: 1; min-width: 150px; font-size:0.9rem; padding:4px 8px;">
                                 <div style="display:flex; gap:5px; align-items:center;">
                                     <button class="edit-lock-btn" style="border:1px solid ${isLocked ? 'var(--primary-color)' : 'var(--border-color)'}; border-radius:8px; width:30px; height:30px; opacity:${isLocked ? '1' : '0.5'}; padding:4px; background:${isLocked ? 'var(--surface-color)' : 'transparent'}; cursor:pointer; flex-shrink:0;">
                                         <img src="/assets/lock.svg" style="width:100%; height:100%;">
                                     </button>
-
-                                    <button class="save-task-btn btn-primary" style="font-size:0.7rem; padding:4px 8px; flex-shrink:0;">Save</button>
-
-                                    <button class="cancel-task-btn" style="background:none; border:1px solid var(--border-color); border-radius:12px; font-size:0.7rem; padding:4px 8px; cursor:pointer; color:var(--text-color); flex-shrink:0;">Cancel</button>
+                                    <button class="save-task-btn btn-primary" style="font-size:0.7rem; padding:4px 8px; flex-shrink:0;">${store.t.save}</button>
+                                    <button class="cancel-task-btn" style="background:none; border:1px solid var(--border-color); border-radius:12px; font-size:0.7rem; padding:4px 8px; cursor:pointer; color:var(--text-color); flex-shrink:0;">${store.t.cancel}</button>
                                 </div>
-
-
-
                             </div>
-
-
-
                         `;
-
-
-
-        
-
-
-
                         const editInput = textSpan.querySelector('.edit-task-input');
-
-
-
                         const lockBtn = textSpan.querySelector('.edit-lock-btn');
-
-
-
                         editInput.focus();
-
-
-
-                        
-
-
-
                         // Prevent drag when interacting with input
-
-
-
                         editInput.addEventListener('click', (e) => e.stopPropagation());
-
-
-
                         editInput.addEventListener('mousedown', (e) => e.stopPropagation());
-
-
-
-                        
-
-
-
                         // Lock toggle logic
-
-
-
                         lockBtn.addEventListener('click', (e) => {
-
-
-
                             e.stopPropagation();
-
-
-
                             isLocked = !isLocked;
-
-
-
                             lockBtn.style.opacity = isLocked ? '1' : '0.5';
-
-
-
                             lockBtn.style.borderColor = isLocked ? 'var(--primary-color)' : 'var(--border-color)';
-
-
-
                             lockBtn.style.backgroundColor = isLocked ? 'var(--surface-color)' : 'transparent';
-
-
-
                         });
-
-
-
-        
-
-
-
                         const save = () => {
-
-
-
                             const newText = editInput.value.trim();
-
-
-
                             // Save if text changed OR lock status changed
-
-
-
-                            if ((newText && newText !== originalText) || isLocked !== currentTask.isPrivate) {
-
-
-
+                            if ((newText && newText !== originalText) || isLocked !== !!currentTask.isPrivate) {
                                 store.updateTask(id, newText, isLocked);
-
-
-
                             } else {
-
-
-
                                 store.loadTasks(); // Just revert
-
-
-
                             }
-
-
-
                         };
-
-
-
                 textSpan.querySelector('.save-task-btn').addEventListener('click', (e) => {
-
                     e.stopPropagation();
-
                     save();
-
                 });
-
-
-
                                 textSpan.querySelector('.cancel-task-btn').addEventListener('click', (e) => {
-
-
-
                                     e.stopPropagation();
-
-
-
                                     textSpan.textContent = originalText; 
-
-
-
                                     store.loadTasks(); // Refresh to be safe
-
-
-
                                 });
-
-
-
                 editInput.addEventListener('keypress', (e) => {
-
                     if (e.key === 'Enter') {
-
                         save();
-
                     }
-
                 });
-
             });
-
         });
-
-
-
         // ... (rest of the suggestion logic etc) ...
-
         const taskInput = this.shadowRoot.getElementById('task-input');
-
         const suggestionsBox = this.shadowRoot.getElementById('suggestions');
-
         const addTaskBtn = this.shadowRoot.getElementById('add-task-btn');
-
-
-
                 const handleAddTask = () => {
-
-
-
                     if (taskInput && taskInput.value.trim()) {
-
-
-
                         // Determine if locked (captured from closure scope or UI check)
-
-
-
                         const lockBtn = this.shadowRoot.getElementById('lock-btn');
-
-
-
                         const isLocked = lockBtn && lockBtn.style.opacity === '1';
-
-
-
-                        
-
-
-
                         store.addTask(dateStr, taskInput.value.trim(), isLocked);
-
-
-
                         taskInput.value = '';
-
-
-
-                        
-
-
-
                         // Reset lock
-
-
-
                         if (lockBtn) {
-
-
-
                             lockBtn.style.opacity = '0.5';
-
-
-
                             lockBtn.style.borderColor = 'var(--border-color)';
-
-
-
                         }
-
-
-
-                        
-
-
-
                         if(suggestionsBox) suggestionsBox.classList.remove('active');
-
-
-
                     }
-
-
-
                 };
-
-
-
                 if(taskInput) {
-
-
-
                     const lockBtn = this.shadowRoot.getElementById('lock-btn');
-
-
-
                     let isLocked = false;
-
-
-
-        
-
-
-
                     if (lockBtn) {
-
-
-
                         lockBtn.addEventListener('click', () => {
-
-
-
                             isLocked = !isLocked;
-
-
-
                             lockBtn.style.opacity = isLocked ? '1' : '0.5';
-
-
-
                             lockBtn.style.borderColor = isLocked ? 'var(--primary-color)' : 'var(--border-color)';
-
-
-
                             lockBtn.style.backgroundColor = isLocked ? 'var(--surface-color)' : 'transparent';
-
-
-
                         });
-
-
-
                     }
-
-
-
-        
-
-
-
                     taskInput.addEventListener('keypress', (e) => { if(e.key==='Enter') handleAddTask(); });
-
-
-
                     taskInput.addEventListener('input', (e) => {
-
                 const val = e.target.value;
-
                 const lastAt = val.lastIndexOf('@');
-
                 if (lastAt !== -1) {
-
                     const query = val.substring(lastAt + 1).toLowerCase();
-
                     const mutuals = store.state.blooms.filter(f => f.blooms && f.blooms.includes(store.state.user.uid));
-
                     const matches = mutuals.filter(f => f.nickname.toLowerCase().startsWith(query));
-
                     if (matches.length > 0) {
-
-                        suggestionsBox.innerHTML = matches.map(f => `<div class="suggestion-item" data-nick="${f.nickname}"><img src="${f.photoURL || '/assets/logo.svg'}" alt="${f.nickname}'s profile">${f.nickname}</div>`).join('');
-
+                        suggestionsBox.innerHTML = matches.map(f => `<div class="suggestion-item" data-nick="${escapeHtml(f.nickname)}"><img src="${f.photoURL || '/assets/logo.svg'}" alt="${escapeHtml(f.nickname)}">${escapeHtml(f.nickname)}</div>`).join('');
                         suggestionsBox.classList.add('active');
-
                         suggestionsBox.querySelectorAll('.suggestion-item').forEach(item => {
-
                             item.addEventListener('click', () => {
-
                                 const nick = item.dataset.nick;
-
                                 const before = val.substring(0, lastAt);
-
                                 taskInput.value = `${before}@${nick} `;
-
                                 taskInput.focus();
-
                                 suggestionsBox.classList.remove('active');
-
                             });
-
                         });
-
                     } else { suggestionsBox.classList.remove('active'); }
-
                 } else { suggestionsBox.classList.remove('active'); }
-
             });
-
         }
-
-
-
         if(addTaskBtn) {
-
             addTaskBtn.addEventListener('click', handleAddTask);
-
         }
-
-
-
         // Drag and Drop Logic
-
         const taskList = this.shadowRoot.getElementById('task-list');
-
         if (taskList && !store.state.viewingUser) {
-
             taskList.addEventListener('dragstart', (e) => {
-
                 e.target.classList.add('dragging');
-
                 e.dataTransfer.effectAllowed = 'move';
-
             });
-
-
-
             taskList.addEventListener('dragend', (e) => {
-
                 e.target.classList.remove('dragging');
-
             });
-
-
-
             taskList.addEventListener('dragover', (e) => {
-
                 e.preventDefault();
-
                 const afterElement = this.getDragAfterElement(taskList, e.clientY);
-
                 const draggable = taskList.querySelector('.dragging');
-
                 if (draggable) {
-
                     if (afterElement == null) {
-
                         taskList.appendChild(draggable);
-
                     } else {
-
                         taskList.insertBefore(draggable, afterElement);
-
                     }
-
                 }
-
             });
-
-            
-
              taskList.addEventListener('drop', (e) => {
-
                 e.preventDefault();
-
                 const draggable = taskList.querySelector('.dragging');
-
                 if(!draggable) return;
-
-
-
                 const currentTasks = store.state.tasks[dateStr];
-
                 const reorderedTasks = [];
-
-                
-
                 taskList.querySelectorAll('.task-item').forEach(item => {
-
                     const originalIndex = parseInt(item.dataset.index);
-
                     if(currentTasks[originalIndex]) {
-
                          reorderedTasks.push(currentTasks[originalIndex]);
-
                     }
-
                 });
-
-                
-
                 store.reorderTasks(dateStr, reorderedTasks);
-
              });
-
         }
-
     }
-
-
-
     getDragAfterElement(container, y) {
-
         const draggableElements = [...container.querySelectorAll('.task-item:not(.dragging)')];
-
-
-
         return draggableElements.reduce((closest, child) => {
-
             const box = child.getBoundingClientRect();
-
             const offset = y - box.top - box.height / 2;
-
             if (offset < 0 && offset > closest.offset) {
-
                 return { offset: offset, element: child };
-
             } else {
-
                 return closest;
-
             }
-
         }, { offset: Number.NEGATIVE_INFINITY }).element;
-
     }
-
-}customElements.define('daily-view', DailyView);
-
-function renderApp() {
-    document.querySelector('calendar-view').render();
-    document.querySelector('daily-view').render();
-    document.querySelector('goal-list').render();
-    document.querySelector('app-header').render(); 
 }
-store.addEventListener('state-changed', renderApp);
+customElements.define('daily-view', DailyView);

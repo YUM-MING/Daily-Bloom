@@ -1,4 +1,7 @@
 node_modules/
 .firebase/
-firebase-debug.log
 .idx/
+firebase-debug.log
+*.log
+.DS_Store
+temp_sdk_config.json
