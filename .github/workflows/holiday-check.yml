@@ -1,0 +1,44 @@
+name: Holiday table check
+
+# 두 달에 한 번(홀수 달 1일 09:00 KST) main.js의 HOLIDAYS 표를 공휴일 API와 대조하고,
+# 차이가 있으면 GitHub Issue를 열거나(이미 열려 있으면 댓글로) 알려줍니다.
+on:
+  schedule:
+    - cron: "0 0 1 */2 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Compare HOLIDAYS with the holiday API
+        env:
+          # Optional: 공공데이터포털 특일정보 API 키 (repo Settings > Secrets > HOLIDAY_API_KEY). 없으면 Nager.Date 사용.
+          HOLIDAY_API_KEY: ${{ secrets.HOLIDAY_API_KEY }}
+        run: node scripts/check-holidays.js
+
+      - name: Open or update the issue when there are differences
+        if: ${{ hashFiles('holiday-report.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TITLE="🗓️ 공휴일 표 업데이트 필요"
+          EXISTING=$(gh issue list --label holiday-check --state open --search "$TITLE in:title" --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file holiday-report.md
+            echo "Commented on existing issue #$EXISTING"
+          else
+            gh issue create --title "$TITLE" --label holiday-check --body-file holiday-report.md
+            echo "Created a new issue"
+          fi

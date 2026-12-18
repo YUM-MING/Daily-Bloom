@@ -93,3 +93,8 @@ A modern, minimalist daily planner web application designed for MBTI "J" types w
 4. `firebase deploy --only hosting` so the new `firebase-config.js` ships.
 5. Test: My Page → "🔔 푸시 알림 받기" on a phone, then have a friend tag you; close the app and check the system notification.
 
+
+## Holiday auto-check (2026-12-18)
+- `.github/workflows/holiday-check.yml` runs `scripts/check-holidays.js` on the 1st of every other month (and on demand via "Run workflow").
+- Compares `HOLIDAYS` in main.js with Nager.Date (or 공공데이터포털 특일정보 when the `HOLIDAY_API_KEY` secret is set) for this year + 2 years ahead.
+- Differences open/update a GitHub Issue labelled `holiday-check`; nothing is changed automatically. Fix the table, then `firebase deploy --only hosting`.
