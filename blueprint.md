@@ -86,7 +86,7 @@ A modern, minimalist daily planner web application designed for MBTI "J" types w
 - **Share card**: "📸 오늘 기록 카드 저장" in the daily panel renders the day's (non-private) tasks to a 1080x1920 PNG via Canvas and uses the Web Share API on mobile (download fallback on desktop).
 - **Push notifications (FCM)**: client registers an FCM token (`users/{uid}.fcmTokens`) once notification permission is granted; `functions/index.js` sends a web push for every new `notifications/*` document; `service-worker.js` displays it and `/?date=` deep-links back into the app.
 
-### Push setup checklist (one-time, needs the project owner)
+### Push setup checklist (completed 2026-12-18: Blaze on, VAPID key set, function deployed to asia-northeast3 on Node 22)
 1. Firebase Console → 프로젝트 설정 → 사용량 및 결제 → **Blaze 요금제**로 업그레이드 (Cloud Functions 배포에 필요, 소규모 사용은 사실상 무료).
 2. Firebase Console → 프로젝트 설정 → **클라우드 메시징** → 웹 푸시 인증서 → "키 쌍 생성" → 공개 키를 `firebase-config.js`의 `VAPID_KEY`에 붙여넣기.
 3. `cd functions && npm install`, then `firebase deploy --only functions` (first deploy enables Cloud Build/Artifact Registry APIs automatically).

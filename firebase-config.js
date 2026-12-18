@@ -16,7 +16,7 @@ const firebaseConfig = {
 // Web Push certificate (public VAPID key).
 // Firebase Console > Project settings > Cloud Messaging > Web Push certificates > "Generate key pair".
 // While this is empty, push registration is skipped and only in-app notifications work.
-const VAPID_KEY = "";
+const VAPID_KEY = "BOGBAze3c28zOb37QAXXSEgxQbSQGDeJQDq8JTQWQJfTFOPw6uFBkRKPkEExoGtLPfz3saOCYmo9QWzeE58Dbl8";
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
