@@ -31,7 +31,10 @@ function parseAppHolidays() {
 }
 
 async function fetchOfficial(year, key) {
-  const url = `https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?serviceKey=${encodeURIComponent(key)}&solYear=${year}&numOfRows=100&_type=json`;
+  // data.go.kr issues two keys: "Encoding" (already URL-encoded, contains %2B/%3D) and "Decoding" (raw).
+  // Accept either: only encode the raw one, so the Encoding key is not double-encoded.
+  const serviceKey = /%[0-9A-Fa-f]{2}/.test(key) ? key : encodeURIComponent(key);
+  const url = `https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?serviceKey=${serviceKey}&solYear=${year}&numOfRows=100&_type=json`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`data.go.kr ${year}: HTTP ${res.status}`);
   const json = await res.json();
