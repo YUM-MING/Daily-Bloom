@@ -1,17 +1,38 @@
 {
   "name": "Daily Bloom",
   "short_name": "Daily Bloom",
+  "description": "MBTI 'J'를 위한 감성 일정 관리 & 친구 공유 플래너",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f8fa",
+  "background_color": "#fff5f7",
   "theme_color": "#ffc1cc",
   "orientation": "portrait-primary",
+  "lang": "ko",
   "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "/assets/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

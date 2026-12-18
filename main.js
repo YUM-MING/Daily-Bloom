@@ -1,5 +1,5 @@
 
-import { auth, provider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, db, doc, setDoc, getDoc, collection, query, where, getDocs, updateDoc, arrayUnion, arrayRemove, addDoc, onSnapshot, deleteDoc } from './firebase-config.js';
+import { auth, provider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, db, doc, setDoc, getDoc, collection, query, where, getDocs, updateDoc, arrayUnion, arrayRemove, addDoc, onSnapshot, deleteDoc, getMessaging, getToken, isMessagingSupported, VAPID_KEY } from './firebase-config.js';
 
 /**
  * Localization Data
@@ -111,6 +111,15 @@ const TRANSLATIONS = {
     alertProfileError: "Could not load your profile: ",
     alertLoginError: "Login failed: ",
     alertPhotoError: "Could not upload the photo. Please try another image.",
+    // Share card
+    shareCard: "📸 Save Day Card",
+    shareCardTitle: "{name}'s Day",
+    shareCardEmpty: "A day to rest 🌸",
+    shareCardDone: "{done} / {total} done",
+    shareCardMore: "+{n} more",
+    shareCardTagline: "Plan your day beautifully",
+    alertShareError: "Could not create the image. Please try again.",
+    weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   },
   ko: {
     appTitle: "Daily Bloom",
@@ -218,6 +227,15 @@ const TRANSLATIONS = {
     alertProfileError: "프로필을 불러오지 못했습니다: ",
     alertLoginError: "로그인에 실패했습니다: ",
     alertPhotoError: "사진을 업로드하지 못했습니다. 다른 이미지를 사용해주세요.",
+    // Share card
+    shareCard: "📸 오늘 기록 카드 저장",
+    shareCardTitle: "{name}님의 하루",
+    shareCardEmpty: "오늘은 쉬어가는 날 🌸",
+    shareCardDone: "{done} / {total} 완료",
+    shareCardMore: "외 {n}개",
+    shareCardTagline: "당신의 하루를 아름답게",
+    alertShareError: "이미지를 만들지 못했습니다. 다시 시도해주세요.",
+    weekdays: ["일", "월", "화", "수", "목", "금", "토"],
   }
 };
 
@@ -309,6 +327,204 @@ const escapeHtml = (value) => String(value ?? '')
 const notificationsSupported = () => 'Notification' in window;
 const format = (template, params = {}) =>
   Object.keys(params).reduce((str, key) => str.split(`{${key}}`).join(params[key]), template);
+
+/**
+ * Share Card - renders one day's tasks to a 1080x1920 PNG (Instagram story size)
+ */
+async function loadLogoImage() {
+    // Firefox refuses to draw an SVG without an intrinsic size, so inject width/height
+    const res = await fetch('/assets/logo.svg');
+    const svg = (await res.text()).replace('<svg ', '<svg width="140" height="140" ');
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    try {
+        return await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = url;
+        });
+    } finally {
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+}
+
+function truncateText(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    let out = text;
+    while (out.length > 0 && ctx.measureText(out + '…').width > maxWidth) out = out.slice(0, -1);
+    return out + '…';
+}
+
+async function buildShareCard({ dateStr, tasks, nickname, t, theme }) {
+    const W = 1080, H = 1920;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const dark = theme === 'dark';
+
+    const colors = dark
+        ? { bg1: '#1e1e1e', bg2: '#2a1a20', card: '#2b2b2b', text: '#f0f0f0', muted: '#9a9a9a', pink: '#f48fb1', pinkDeep: '#f06292', line: '#3a3a3a' }
+        : { bg1: '#fff7f9', bg2: '#ffe0e6', card: '#ffffff', text: '#333333', muted: '#8a8a8a', pink: '#ffc1cc', pinkDeep: '#f06292', line: '#f1e4e8' };
+
+    const fontTitle = "'Dancing Script', cursive";
+    const fontBody = "'Gowun Dodum', 'Noto Sans KR', 'Pretendard', sans-serif";
+    const d = parseDateStr(dateStr);
+    const dateLabel = `${d.getFullYear()}. ${pad2(d.getMonth() + 1)}. ${pad2(d.getDate())} (${t.weekdays[d.getDay()]})`;
+    const titleLabel = format(t.shareCardTitle, { name: nickname });
+    try {
+        // Google Fonts ships Korean glyphs as on-demand subsets, so pass the actual text to load them
+        const sample = [dateLabel, titleLabel, t.shareCardEmpty, t.shareCardDone, t.shareCardMore, t.shareCardTagline, ...tasks.map(x => x.text)].join('');
+        await Promise.all([
+            document.fonts.load(`700 90px ${fontTitle}`, 'Daily Bloom'),
+            document.fonts.load(`400 40px ${fontBody}`, sample),
+            document.fonts.load(`700 40px ${fontBody}`, sample),
+        ]);
+    } catch (e) { /* fall back to system fonts */ }
+
+    // Background
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, colors.bg1);
+    grad.addColorStop(1, colors.bg2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Decorative soft circles
+    ctx.globalAlpha = dark ? 0.08 : 0.25;
+    ctx.fillStyle = colors.pink;
+    ctx.beginPath(); ctx.arc(120, 220, 220, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 100, H - 260, 260, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Logo + brand
+    try {
+        const logo = await loadLogoImage();
+        ctx.drawImage(logo, W / 2 - 90, 150, 180, 180);
+    } catch (e) { /* no logo, fine */ }
+    ctx.textAlign = 'center';
+    ctx.fillStyle = colors.pinkDeep;
+    ctx.font = `700 96px ${fontTitle}`;
+    ctx.fillText('Daily Bloom', W / 2, 430);
+
+    // Date + name
+    ctx.fillStyle = colors.text;
+    ctx.font = `700 52px ${fontBody}`;
+    ctx.fillText(dateLabel, W / 2, 530);
+    ctx.fillStyle = colors.muted;
+    ctx.font = `400 38px ${fontBody}`;
+    ctx.fillText(titleLabel, W / 2, 595);
+
+    // Card
+    const MAX_ROWS = 9;
+    const shown = tasks.slice(0, MAX_ROWS);
+    const extra = tasks.length - shown.length;
+    const rowH = 92;
+    const cardX = 90, cardW = W - 180, cardY = 680;
+    const innerPad = 60;
+    const rows = Math.max(shown.length, 1) + (extra > 0 ? 1 : 0);
+    const cardH = innerPad * 2 + rows * rowH + (tasks.length > 0 ? 110 : 0);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.12)';
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 16;
+    ctx.fillStyle = colors.card;
+    roundRect(ctx, cardX, cardY, cardW, cardH, 40);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = 'left';
+    let y = cardY + innerPad + rowH / 2;
+    if (tasks.length === 0) {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = colors.muted;
+        ctx.font = `400 42px ${fontBody}`;
+        ctx.fillText(t.shareCardEmpty, W / 2, y + 14);
+    } else {
+        for (const task of shown) {
+            const cx = cardX + innerPad + 26;
+            // check circle
+            ctx.beginPath(); ctx.arc(cx, y, 26, 0, Math.PI * 2);
+            if (task.completed) {
+                ctx.fillStyle = colors.pink; ctx.fill();
+                ctx.strokeStyle = colors.pinkDeep; ctx.lineWidth = 6;
+                ctx.beginPath(); ctx.moveTo(cx - 12, y + 1); ctx.lineTo(cx - 3, y + 10); ctx.lineTo(cx + 13, y - 10); ctx.stroke();
+            } else {
+                ctx.strokeStyle = colors.pink; ctx.lineWidth = 5; ctx.stroke();
+            }
+            // text
+            ctx.font = `400 40px ${fontBody}`;
+            ctx.fillStyle = task.completed ? colors.muted : colors.text;
+            const tx = cx + 60;
+            const label = truncateText(ctx, task.text, cardW - innerPad * 2 - 100);
+            ctx.fillText(label, tx, y + 14);
+            if (task.completed) {
+                const w = ctx.measureText(label).width;
+                ctx.strokeStyle = colors.muted; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(tx, y + 2); ctx.lineTo(tx + w, y + 2); ctx.stroke();
+            }
+            y += rowH;
+        }
+        if (extra > 0) {
+            ctx.fillStyle = colors.muted;
+            ctx.font = `400 34px ${fontBody}`;
+            ctx.fillText(format(t.shareCardMore, { n: extra }), cardX + innerPad + 86, y + 12);
+            y += rowH;
+        }
+        // progress
+        const done = tasks.filter(x => x.completed).length;
+        const barX = cardX + innerPad, barW = cardW - innerPad * 2, barY = y + 20;
+        ctx.fillStyle = colors.line;
+        roundRect(ctx, barX, barY, barW, 18, 9); ctx.fill();
+        if (done > 0) {
+            ctx.fillStyle = colors.pinkDeep;
+            roundRect(ctx, barX, barY, Math.max(18, barW * done / tasks.length), 18, 9); ctx.fill();
+        }
+        ctx.textAlign = 'right';
+        ctx.fillStyle = colors.pinkDeep;
+        ctx.font = `700 34px ${fontBody}`;
+        ctx.fillText(format(t.shareCardDone, { done, total: tasks.length }), barX + barW, barY + 68);
+    }
+
+    // Footer
+    ctx.textAlign = 'center';
+    ctx.fillStyle = colors.muted;
+    ctx.font = `400 34px ${fontBody}`;
+    ctx.fillText(t.shareCardTagline, W / 2, H - 150);
+    ctx.fillStyle = colors.pinkDeep;
+    ctx.font = `700 36px ${fontBody}`;
+    ctx.fillText('dailybloomyourday.web.app', W / 2, H - 95);
+
+    return canvas;
+}
+
+async function shareCanvas(canvas, filename) {
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('toBlob failed');
+    const file = new File([blob], filename, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+            await navigator.share({ files: [file], title: 'Daily Bloom' });
+            return;
+        } catch (e) {
+            if (e && e.name === 'AbortError') return; // user closed the share sheet
+        }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 /**
  * Store - Now using Firestore
@@ -445,7 +661,16 @@ class Store extends EventTarget {
                       await this.handleInvite(inviteUid);
                   }
                   
-                  // Notification permission is requested from the My Page button (browsers require a user gesture)
+                  // Notification permission is requested from the My Page button (browsers require a user gesture).
+                  // If it was granted earlier, (re)register this device for push.
+                  this.registerPushToken();
+
+                  // Deep link from a push notification: /?date=YYYY-MM-DD
+                  const deepLinkDate = urlParams.get('date');
+                  if (deepLinkDate && /^\d{4}-\d{2}-\d{2}$/.test(deepLinkDate)) {
+                      window.history.replaceState({}, document.title, "/");
+                      this.selectDate(deepLinkDate);
+                  }
 
                   // Auto-show Help Modal once
                   if (!localStorage.getItem('helpShown')) {
@@ -564,6 +789,37 @@ class Store extends EventTarget {
   }
 
   // --- Firestore Actions ---
+
+  // --- Push (FCM) ---
+  // Saves this browser's FCM token on the user document; functions/index.js sends to those tokens.
+  async registerPushToken() {
+      if (!this.state.user || !VAPID_KEY) return;
+      if (!notificationsSupported() || Notification.permission !== 'granted') return;
+      if (!('serviceWorker' in navigator)) return;
+      try {
+          if (!(await isMessagingSupported())) return;
+          const registration = await navigator.serviceWorker.ready;
+          const token = await getToken(getMessaging(), { vapidKey: VAPID_KEY, serviceWorkerRegistration: registration });
+          if (!token) return;
+          if (token !== localStorage.getItem('fcmToken')) {
+              await updateDoc(doc(db, "users", this.state.user.uid), { fcmTokens: arrayUnion(token) });
+              localStorage.setItem('fcmToken', token);
+          }
+      } catch (e) {
+          console.warn('Push registration failed:', e);
+      }
+  }
+
+  async unregisterPushToken() {
+      const token = localStorage.getItem('fcmToken');
+      if (!token || !this.state.user) return;
+      try {
+          await updateDoc(doc(db, "users", this.state.user.uid), { fcmTokens: arrayRemove(token) });
+      } catch (e) {
+          console.warn('Push unregister failed:', e);
+      }
+      localStorage.removeItem('fcmToken');
+  }
 
   // Translate a stored notification into the current language (falls back to the stored message)
   formatNotification(n) {
@@ -743,7 +999,7 @@ class Store extends EventTarget {
               myTasks = {};
               processSnapshot(myTasks, snapshot);
               mergeAndUpdate();
-          });
+          }, (error) => console.error("Error loading tasks:", error));
 
           // 2. Tasks where I am TAGGED (created by others)
           const qTagged = query(collection(db, "tasks"), where("taggedUsers", "array-contains", targetUid));
@@ -751,7 +1007,7 @@ class Store extends EventTarget {
               taggedTasks = {};
               processSnapshot(taggedTasks, snapshot);
               mergeAndUpdate();
-          });
+          }, (error) => console.error("Error loading tagged tasks:", error));
 
       } else {
           // Visitor: Load all tasks for target user (Client filters privacy)
@@ -856,7 +1112,7 @@ class Store extends EventTarget {
               goals[data.month].push({ id: doc.id, ...data });
           });
           this.setState({ goals });
-      });
+      }, (error) => console.error("Error loading goals:", error));
   }
 
   async loadBlooms() {
@@ -1399,7 +1655,7 @@ class Store extends EventTarget {
           const allComments = { ...this.state.comments };
           allComments[key] = dateComments;
           this.setState({ comments: allComments });
-      });
+      }, (error) => console.error("Error loading comments:", error));
   }
 
   async addComment(dateStr, text, parentId = null) {
@@ -1713,6 +1969,7 @@ class MyPage extends BaseComponent {
                 if (permission === 'granted') {
                     alert(store.t.alertNotiSet);
                     store.showSystemNotification(store.t.notiEnabledBody);
+                    store.registerPushToken();
                     // Refresh UI to update button text
                     this.render();
                 } else if (permission === 'denied') {
@@ -1755,8 +2012,9 @@ class MyPage extends BaseComponent {
             });
         });
 
-        this.shadowRoot.getElementById('logout-btn').addEventListener('click', () => {
+        this.shadowRoot.getElementById('logout-btn').addEventListener('click', async () => {
             localStorage.removeItem('isLoggedIn');
+            await store.unregisterPushToken();
             signOut(auth).finally(() => location.reload());
         });
     }
@@ -2745,6 +3003,9 @@ class DailyView extends BaseComponent {
                     }).join('')}
                 </div>
                                                 ${!viewingUser ? `
+                                                    <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+                                                        <button id="share-card-btn" style="background:none; border:1px solid var(--border-color); border-radius:14px; color:var(--primary-hover); font-size:0.75rem; padding:4px 10px; cursor:pointer;">${store.t.shareCard}</button>
+                                                    </div>
                                                     <div class="input-group">
                                                         <input type="text" id="task-input" placeholder="${store.t.addTask}" style="flex-grow:1" autocomplete="off">
                                                         <button id="lock-btn" class="btn-icon" style="border:1px solid var(--border-color); border-radius:8px; width:36px; height:36px; margin-right:5px; opacity:0.5; padding: 6px;">
@@ -2981,6 +3242,30 @@ class DailyView extends BaseComponent {
             });
         });
         // ... (rest of the suggestion logic etc) ...
+        const shareBtn = this.shadowRoot.getElementById('share-card-btn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', async () => {
+                shareBtn.disabled = true;
+                try {
+                    // Private tasks stay private: they are left out of the shared image
+                    const publicTasks = tasks.filter(x => !x.isPrivate);
+                    const canvas = await buildShareCard({
+                        dateStr,
+                        tasks: publicTasks,
+                        nickname: store.state.user.nickname,
+                        t: store.t,
+                        theme: store.state.theme
+                    });
+                    await shareCanvas(canvas, `daily-bloom-${dateStr}.png`);
+                } catch (e) {
+                    console.error('Share card failed:', e);
+                    alert(store.t.alertShareError);
+                } finally {
+                    shareBtn.disabled = false;
+                }
+            });
+        }
+
         const taskInput = this.shadowRoot.getElementById('task-input');
         const suggestionsBox = this.shadowRoot.getElementById('suggestions');
         const addTaskBtn = this.shadowRoot.getElementById('add-task-btn');

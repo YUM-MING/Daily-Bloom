@@ -1,4 +1,32 @@
-const CACHE_NAME = 'daily-bloom-v3'; // 버전을 올려서 강제 갱신 유도
+// --- Firebase Cloud Messaging (background push) ---
+// The worker cannot import ES modules, so the config is duplicated from firebase-config.js.
+try {
+  importScripts('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js');
+  importScripts('https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js');
+  firebase.initializeApp({
+    projectId: "dailybloomyourday",
+    appId: "1:88048485399:web:b05b9d076e32cf0ffc8852",
+    storageBucket: "dailybloomyourday.firebasestorage.app",
+    apiKey: "AIzaSyBUWYtvTKiqpKWY9VtuvgdHILew9qydLfU",
+    authDomain: "dailybloomyourday.firebaseapp.com",
+    messagingSenderId: "88048485399"
+  });
+  // Data-only messages from functions/index.js -> we decide how to show them
+  firebase.messaging().onBackgroundMessage((payload) => {
+    const data = payload.data || {};
+    return self.registration.showNotification(data.title || 'Daily Bloom', {
+      body: data.body || '',
+      icon: '/assets/icon-192.png',
+      badge: '/assets/icon-192.png',
+      tag: data.notiId || undefined,
+      data: data.url || '/'
+    });
+  });
+} catch (e) {
+  // Messaging unsupported here (e.g. iOS Safari outside the installed PWA) - app still works
+}
+
+const CACHE_NAME = 'daily-bloom-v4'; // 버전을 올려서 강제 갱신 유도
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -7,6 +35,7 @@ const ASSETS_TO_CACHE = [
   '/firebase-config.js',
   '/manifest.json',
   '/assets/logo.svg',
+  '/assets/icon-192.png',
   '/assets/bell.svg',
   '/assets/camera.svg',
   '/assets/header-bg.svg',
@@ -59,25 +88,10 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Push Notification Event
-self.addEventListener('push', (event) => {
-  let data = {};
-  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data && event.data.text() }; }
-  const title = data.title || 'Daily Bloom';
-  const options = {
-    body: data.body || 'New notification!',
-    icon: '/assets/logo.svg',
-    badge: '/assets/logo.svg',
-    data: data.url || '/'
-  };
-
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
 // Notification Click Event
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = event.notification.data || '/';
+  const url = (typeof event.notification.data === 'string' && event.notification.data) || '/';
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
       const existing = windowClients.find((c) => 'focus' in c);
