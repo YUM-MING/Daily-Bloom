@@ -98,3 +98,12 @@ A modern, minimalist daily planner web application designed for MBTI "J" types w
 - `.github/workflows/holiday-check.yml` runs `scripts/check-holidays.js` on the 1st of every other month (and on demand via "Run workflow").
 - Compares `HOLIDAYS` in main.js with Nager.Date (or 공공데이터포털 특일정보 when the `HOLIDAY_API_KEY` secret is set) for this year + 2 years ahead.
 - Differences open/update a GitHub Issue labelled `holiday-check`; nothing is changed automatically. Fix the table, then `firebase deploy --only hosting`.
+
+## SEO finishing pass (2026-12-18)
+- `assets/og-image.png` (1200x630) for link previews; og:image width/height/alt, og:site_name, og:locale ko_KR (+ en_US alternate). Regenerate from `/tmp/og/og.html`-style HTML via Playwright if the brand changes.
+- `<html lang="ko">` default (landing script still switches to en when the user picks English).
+- `404.html` branded not-found page (Firebase Hosting serves it automatically).
+- GA4 + Clarity are injected after `load` + `requestIdleCallback` instead of blocking in `<head>`; dataLayer/gtag queue is still set up synchronously so no events are lost.
+- Google Fonts CSS is preloaded and swapped to a stylesheet on load (non-blocking); unused Noto Sans KR / Pretendard families removed from the font URLs.
+- Contrast: new `--primary-text` (#c2185b) and `--primary-heading` (#e0457b) CSS vars for pink text on light backgrounds; landing/CTA/back buttons use `--on-primary` (#333) like the app buttons. Dark theme maps both vars to #f48fb1.
+- Lighthouse (mobile, live) after pass: SEO 100, accessibility 92, best-practices 79, performance 61. Remaining perf cost is third-party (AdSense + analytics) and best-practices hits are AdSense cookies/console warnings — intentionally untouched while the AdSense review is pending.
