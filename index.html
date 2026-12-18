@@ -1,21 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5JEGN0FTB9"></script>
+  <!-- Analytics (GA4 + Clarity): queued now, scripts injected after the page is idle so they don't block first paint -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-5JEGN0FTB9');
-  </script>
-  <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "v2sohk7rja");
+    (function () {
+      function loadAnalytics() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5JEGN0FTB9';
+        document.head.appendChild(s);
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "v2sohk7rja");
+      }
+      function schedule() {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadAnalytics, { timeout: 4000 });
+        else setTimeout(loadAnalytics, 2000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule);
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,14 +53,20 @@
   <meta property="og:url" content="https://dailybloomyourday.web.app/" />
   <meta property="og:title" content="Daily Bloom | Bloom Your Day" />
   <meta property="og:description" content="The most beautiful planner for structured minds. Share your schedule, get motivated by friends, and bloom your day." />
-  <meta property="og:image" content="https://dailybloomyourday.web.app/assets/logo.svg" />
+  <meta property="og:image" content="https://dailybloomyourday.web.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Daily Bloom - 계획적인 J형을 위한 감성 일정 관리 플래너" />
+  <meta property="og:site_name" content="Daily Bloom" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://dailybloomyourday.web.app/" />
   <meta name="twitter:title" content="Daily Bloom | Bloom Your Day" />
   <meta name="twitter:description" content="The most beautiful planner for structured minds. Share your schedule, get motivated by friends, and bloom your day." />
-  <meta name="twitter:image" content="https://dailybloomyourday.web.app/assets/logo.svg" />
+  <meta name="twitter:image" content="https://dailybloomyourday.web.app/assets/og-image.png" />
 
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link href='/style.css' rel='stylesheet'>
@@ -78,7 +94,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&family=Pretendard:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600&family=Gowun+Dodum&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600&family=Gowun+Dodum&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
   <!-- Flicker Prevention Script -->
@@ -102,7 +119,7 @@
           
           /* Language Toggle Button */
           .lang-switch-btn { position: fixed; top: 20px; right: 20px; z-index: 1000; background: var(--surface-color); border: 2px solid var(--primary-color); color: var(--text-color); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-family: 'Quicksand', sans-serif; transition: all 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-          .lang-switch-btn:hover { background: var(--primary-color); color: white; }
+          .lang-switch-btn:hover { background: var(--primary-color); color: var(--on-primary); }
 
           /* Multi-lang visibility */
           [data-lang="ko"] [data-en] { display: none !important; }
@@ -110,9 +127,9 @@
 
           /* Hero Section */
           .landing-hero { min-height: 85vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; background: radial-gradient(circle at center, rgba(255,193,204,0.1) 0%, transparent 70%); }
-          .landing-title { font-family: 'Dancing Script', cursive; font-size: 5rem; color: var(--primary-color); margin-bottom: 20px; line-height: 1.1; animation: fadeInDown 1s ease-out; }
+          .landing-title { font-family: 'Dancing Script', cursive; font-size: 5rem; color: var(--primary-heading); margin-bottom: 20px; line-height: 1.1; animation: fadeInDown 1s ease-out; }
           .landing-tagline { font-family: 'Gowun Dodum', sans-serif; color: var(--text-color); margin-bottom: 40px; font-size: 1.6rem; opacity: 0.9; max-width: 800px; animation: fadeInUp 1s ease-out 0.2s backwards; }
-          .landing-btn { font-family: 'Gowun Dodum', sans-serif; font-size: 1.3rem; padding: 16px 48px; border-radius: 50px; background: var(--primary-color); color: #fff; box-shadow: 0 6px 20px rgba(255, 193, 204, 0.5); border: none; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; font-weight: bold; animation: fadeInUp 1s ease-out 0.4s backwards; }
+          .landing-btn { font-family: 'Gowun Dodum', sans-serif; font-size: 1.3rem; padding: 16px 48px; border-radius: 50px; background: var(--primary-color); color: var(--on-primary); box-shadow: 0 6px 20px rgba(255, 193, 204, 0.5); border: none; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; font-weight: bold; animation: fadeInUp 1s ease-out 0.4s backwards; }
           .landing-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 193, 204, 0.6); }
 
           /* Sections General */
@@ -173,7 +190,7 @@
           </p>
           
           <button class="landing-btn" id="google-login-btn">
-              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" style="width:24px; margin-right:10px; background:white; border-radius:50%; padding:2px;">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" style="width:24px; margin-right:10px; background:white; border-radius:50%; padding:2px;">
               <span data-ko>구글로 1초 만에 시작하기</span>
               <span data-en>Sign in with Google</span>
           </button>
@@ -225,7 +242,7 @@
           <div class="container-limit">
               <div class="target-grid" style="text-align: center;">
                   <div>
-                      <h3 style="font-size: 3rem; color: var(--primary-color); font-family: 'Dancing Script'; margin-bottom: 10px;">85%</h3>
+                      <h3 style="font-size: 3rem; color: var(--primary-heading); font-family: 'Dancing Script'; margin-bottom: 10px;">85%</h3>
                       <p style="font-weight: bold;">
                           <span data-ko>목표 달성률 증가</span>
                           <span data-en>Goal Achievement</span>
@@ -236,7 +253,7 @@
                       </p>
                   </div>
                   <div>
-                      <h3 style="font-size: 3rem; color: var(--primary-color); font-family: 'Dancing Script'; margin-bottom: 10px;">3x</h3>
+                      <h3 style="font-size: 3rem; color: var(--primary-heading); font-family: 'Dancing Script'; margin-bottom: 10px;">3x</h3>
                       <p style="font-weight: bold;">
                           <span data-ko>습관 지속성</span>
                           <span data-en>Habit Retention</span>
@@ -247,7 +264,7 @@
                       </p>
                   </div>
                   <div>
-                      <h3 style="font-size: 3rem; color: var(--primary-color); font-family: 'Dancing Script'; margin-bottom: 10px;">100%</h3>
+                      <h3 style="font-size: 3rem; color: var(--primary-heading); font-family: 'Dancing Script'; margin-bottom: 10px;">100%</h3>
                       <p style="font-weight: bold;">
                           <span data-ko>프라이버시 보호</span>
                           <span data-en>Privacy Protected</span>
@@ -344,7 +361,7 @@
               </h2>
               <div class="target-grid">
                   <div class="target-card" style="text-align: left;">
-                      <h3 style="color:var(--primary-hover)">Tip 01.</h3>
+                      <h3 style="color:var(--primary-heading)">Tip 01.</h3>
                       <h4>
                           <span data-ko>계획이 틀어졌을 때</span>
                           <span data-en>When plans go wrong</span>
@@ -355,7 +372,7 @@
                       </p>
                   </div>
                   <div class="target-card" style="text-align: left;">
-                      <h3 style="color:var(--primary-hover)">Tip 02.</h3>
+                      <h3 style="color:var(--primary-heading)">Tip 02.</h3>
                       <h4>
                           <span data-ko>우선순위의 마법</span>
                           <span data-en>Magic of Priorities</span>
@@ -366,7 +383,7 @@
                       </p>
                   </div>
                   <div class="target-card" style="text-align: left;">
-                      <h3 style="color:var(--primary-hover)">Tip 03.</h3>
+                      <h3 style="color:var(--primary-heading)">Tip 03.</h3>
                       <h4>
                           <span data-ko>함께하는 힘</span>
                           <span data-en>Power of Togetherness</span>
@@ -389,7 +406,7 @@
               </h2>
               <div class="target-grid">
                   <div class="target-card" style="box-shadow: none; background: transparent; border: none;">
-                      <div style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;">❝</div>
+                      <div style="font-size: 2rem; color: var(--primary-heading); margin-bottom: 15px;" aria-hidden="true">❝</div>
                       <p style="font-style: italic; margin-bottom: 15px;">
                           <span data-ko>"매번 작심삼일이었는데 친구랑 같이 하니 벌써 3달째 성공 중이에요! 서로 블룸 남겨주는 재미가 쏠쏠합니다."</span>
                           <span data-en>"I used to quit easily, but doing it with friends kept me going for 3 months! Leaving Blooms for each other is so fun."</span>
@@ -397,7 +414,7 @@
                       <strong>- <span data-ko>대학생 김OO</span><span data-en>Student Kim</span></strong>
                   </div>
                   <div class="target-card" style="box-shadow: none; background: transparent; border: none;">
-                      <div style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;">❝</div>
+                      <div style="font-size: 2rem; color: var(--primary-heading); margin-bottom: 15px;" aria-hidden="true">❝</div>
                       <p style="font-style: italic; margin-bottom: 15px;">
                           <span data-ko>"회사 일정과 개인 약속이 섞이는 게 싫었는데, 자물쇠 기능으로 완벽하게 분리했어요. 심플해서 너무 좋습니다."</span>
                           <span data-en>"I hated mixing work and private life. The Lock feature separated them perfectly. Simple and effective."</span>
@@ -405,7 +422,7 @@
                       <strong>- <span data-ko>직장인 이OO</span><span data-en>Office Worker Lee</span></strong>
                   </div>
                   <div class="target-card" style="box-shadow: none; background: transparent; border: none;">
-                      <div style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;">❝</div>
+                      <div style="font-size: 2rem; color: var(--primary-heading); margin-bottom: 15px;" aria-hidden="true">❝</div>
                       <p style="font-style: italic; margin-bottom: 15px;">
                           <span data-ko>"여행 계획 짤 때 엑셀 켜기 귀찮았는데, #d3 태그 하나로 3박 4일 일정이 쫙! J형의 마음을 너무 잘 아네요."</span>
                           <span data-en>"Planning trips in Excel was a pain. One #d3 tag and my 4-day itinerary is set! It truly understands J-types."</span>
@@ -461,7 +478,7 @@
       <!-- 5. Bottom CTA -->
       <div class="landing-section" style="padding: 120px 20px; background: var(--surface-color);">
           <div class="container-limit" style="text-align: center;">
-              <h2 style="font-size: 2.5rem; margin-bottom: 30px; color: var(--primary-color); font-family: 'Dancing Script';">Ready to Bloom?</h2>
+              <h2 style="font-size: 2.5rem; margin-bottom: 30px; color: var(--primary-heading); font-family: 'Dancing Script';">Ready to Bloom?</h2>
               <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.8;">
                   <span data-ko>지금 바로 당신의 하루를 아름답게 계획해보세요.</span>
                   <span data-en>Start planning your beautiful day right now.</span>
@@ -476,7 +493,7 @@
       <!-- Footer -->
       <footer style="padding: 60px 20px; text-align: center; border-top: 1px solid var(--border-color); background: var(--bg-color);">
           <div style="margin-bottom:20px;">
-              <a href="/guide.html" style="color:var(--primary-color); font-weight:bold; font-size:1.1rem; margin: 0 15px; text-decoration:none;">
+              <a href="/guide.html" style="color:var(--primary-text); font-weight:bold; font-size:1.1rem; margin: 0 15px; text-decoration:none;">
                   <span data-ko>이용 가이드</span><span data-en>Guide</span>
               </a>
               <a href="/privacy.html" style="color:var(--text-color); margin: 0 10px; text-decoration:none; opacity:0.8;">

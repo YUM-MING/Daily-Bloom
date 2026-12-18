@@ -11,6 +11,9 @@
 
   --accent-color: #555555;
   --completed-bar-bg: #ffe0e6;
+  /* Pink for text on light backgrounds (the pastel --primary-color is too light to read) */
+  --primary-text: #c2185b;     /* small text, 5.5:1 */
+  --primary-heading: #e0457b;  /* large headings, 3.7:1 */
   
   /* Spacing */
   --spacing-sm: 8px;
@@ -37,6 +40,8 @@
 
   --accent-color: #ffffff;
   --completed-bar-bg: #4a2a32;
+  --primary-text: #f48fb1;
+  --primary-heading: #f48fb1;
   --icon-filter: invert(1);
 }
 
